@@ -27,6 +27,7 @@ export const LINKS = {
   misionActivacion: "https://missionactivation.org/",
   arbolDeVida: "https://arboldevida.camp/",
   beyondTheKnown: "https://www.beyondtheknown.org/",
+  bancoDeAlimentos: "https://bancodealimentos.or.cr/",
 } as const;
 
 export const MEETING_SCHEDULE = [

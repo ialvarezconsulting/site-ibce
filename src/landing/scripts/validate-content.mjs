@@ -17,6 +17,7 @@ const EXPECTED_LINKS = {
   misionActivacion: "https://missionactivation.org/",
   arbolDeVida: "https://arboldevida.camp/",
   beyondTheKnown: "https://www.beyondtheknown.org/",
+  bancoDeAlimentos: "https://bancodealimentos.or.cr/",
 };
 
 const HTML_PATTERN = /<[a-z/][^>]*>/i;
