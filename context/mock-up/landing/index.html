@@ -1,0 +1,1499 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title
+      data-es="Iglesia Bíblica Camino de Esperanza, Guayabo de Bagaces"
+      data-en="Camino de Esperanza Bible Church, Guayabo de Bagaces"
+    >
+      Iglesia Bíblica Camino de Esperanza, Guayabo de Bagaces
+    </title>
+    <meta
+      name="description"
+      content="Iglesia Bíblica Camino de Esperanza en Guayabo de Bagaces, Guanacaste. Reuniones los domingos a las 9:00 a.m. y oración los miércoles a las 7:00 p.m."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Propuesta 05 — Guía visual basada en paleta oficial de marca */
+      :root {
+        --bg: #f9fcfa;
+        --ink: #06100a;
+        --ink-muted: #4a5850; /* Contraste 7.25:1 sobre --bg */
+        --primary: #56bb7c; /* Uso moderado, siempre con texto --ink (8.10:1) */
+        --accent: #c69673; /* Líneas divisoras 1px y detalles sutiles */
+        --accent-ink: #8c6142; /* Variante legible en texto sobre --bg (5.21:1) */
+        --rule: rgba(198, 150, 115, 0.55);
+        --rule-soft: rgba(6, 16, 10, 0.12);
+        --footer-muted: #a8bbb0; /* Contraste 9.57:1 sobre --ink */
+
+        --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+        --font-sans:
+          "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+        --container: 1120px;
+        --gutter: clamp(1.25rem, 4vw, 3rem);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: 16px;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg);
+        color: var(--ink);
+        line-height: 1.65;
+        overflow-x: clip;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+
+      a {
+        color: inherit;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--container);
+        margin-inline: auto;
+        padding-inline: var(--gutter);
+      }
+
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        background: var(--primary);
+        color: var(--ink);
+        padding: 0.75rem 1.25rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        z-index: 100;
+      }
+
+      .skip-link:focus {
+        left: 1rem;
+        top: 1rem;
+      }
+
+      /* Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background-color: var(--bg);
+        border-bottom: 1px solid var(--rule-soft);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        min-height: 76px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        text-decoration: none;
+        color: var(--ink);
+        flex-shrink: 0;
+      }
+
+      .brand svg {
+        width: 28px;
+        height: 28px;
+        flex-shrink: 0;
+      }
+
+      .brand-name {
+        font-family: var(--font-serif);
+        font-size: 1.125rem;
+        font-weight: 400;
+        letter-spacing: -0.015em;
+        line-height: 1.1;
+      }
+
+      .nav-group {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      .site-nav {
+        display: flex;
+        align-items: center;
+        gap: 1.75rem;
+      }
+
+      .site-nav a {
+        font-size: 0.875rem;
+        font-weight: 400;
+        text-decoration: none;
+        color: var(--ink-muted);
+        transition: color 160ms ease;
+      }
+
+      .site-nav a:hover {
+        color: var(--ink);
+      }
+
+      .lang-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border-left: 1px solid var(--rule-soft);
+        padding-left: 1.25rem;
+      }
+
+      .lang-btn {
+        background: transparent;
+        border: 0;
+        padding: 0.25rem 0.2rem;
+        font: inherit;
+        letter-spacing: inherit;
+        text-transform: inherit;
+        color: var(--ink-muted);
+        cursor: pointer;
+        border-bottom: 1px solid transparent;
+      }
+
+      .lang-btn[aria-pressed="true"] {
+        color: var(--ink);
+        font-weight: 600;
+        border-bottom-color: var(--primary);
+      }
+
+      .menu-toggle {
+        display: none;
+        background: transparent;
+        border: 1px solid var(--rule-soft);
+        color: var(--ink);
+        padding: 0.45rem 0.7rem;
+        font-family: var(--font-sans);
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+
+      .mobile-drawer {
+        display: none;
+        border-top: 1px solid var(--rule-soft);
+        padding-block: 1.25rem 1.5rem;
+        background-color: var(--bg);
+      }
+
+      .mobile-drawer.is-open {
+        display: block;
+      }
+
+      .mobile-drawer a {
+        display: block;
+        padding-block: 0.65rem;
+        font-family: var(--font-serif);
+        font-size: 1.35rem;
+        text-decoration: none;
+        border-bottom: 1px solid var(--rule-soft);
+      }
+
+      .mobile-drawer a:last-child {
+        border-bottom: 0;
+      }
+
+      /* Etiquetas y botones */
+      .hero-location {
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent-ink);
+        margin: 0;
+      }
+
+      .section-kicker {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--accent-ink);
+        margin: 0;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background-color: var(--primary);
+        color: var(--ink);
+        border: 1px solid var(--primary);
+        padding: 0.7rem 1.25rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition:
+          background-color 160ms ease,
+          border-color 160ms ease;
+      }
+
+      .btn-primary:hover {
+        background-color: #49ab6e;
+        border-color: #49ab6e;
+      }
+
+      .link-underlined {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ink);
+        text-decoration: underline;
+        text-decoration-color: var(--accent);
+        text-underline-offset: 5px;
+        transition: text-decoration-color 160ms ease;
+      }
+
+      .link-underlined:hover {
+        text-decoration-color: var(--ink);
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        isolation: isolate;
+        padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(2.5rem, 5vw, 3.5rem);
+        background-color: #edf2ee;
+      }
+
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+      }
+
+      .hero-bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: rgba(249, 252, 250, 0.88);
+      }
+
+      .hero-bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+        gap: clamp(2.5rem, 6vw, 5rem);
+        align-items: end;
+      }
+
+      .hero h1 {
+        font-family: var(--font-serif);
+        font-weight: 400;
+        font-size: clamp(2.6rem, 5.4vw, 4.5rem);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        margin: 1.25rem 0 1.5rem;
+      }
+
+      .hero-lead {
+        font-size: clamp(1.0625rem, 1.6vw, 1.2rem);
+        line-height: 1.6;
+        color: var(--ink-muted);
+        max-width: 52ch;
+        margin: 0 0 2.25rem;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .hero-times {
+        border-top: 1px solid var(--accent);
+        padding-top: 1.25rem;
+      }
+
+      .hero-times .section-kicker {
+        margin-bottom: 0.85rem;
+        font-size: clamp(0.9375rem, 0.3vw + 0.875rem, 1.0625rem);
+      }
+
+      /* Acento oscurecido para mantener contraste AA sobre la foto velada */
+      .hero .hero-location,
+      .hero .hero-times .section-kicker {
+        color: #754e32;
+      }
+
+      .time-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+        padding-block: 0.9rem;
+        border-bottom: 1px solid var(--rule-soft);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .time-row:last-child {
+        border-bottom: 0;
+      }
+
+      .time-day {
+        font-family: var(--font-serif);
+        font-size: clamp(1.45rem, 1vw + 1.2rem, 1.75rem);
+        color: var(--ink);
+      }
+
+      .time-meta {
+        text-align: right;
+        font-size: clamp(1rem, 0.4vw + 0.9rem, 1.125rem);
+        color: var(--ink-muted);
+        line-height: 1.4;
+      }
+
+      .time-meta strong {
+        display: block;
+        font-size: 1.05em;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      /* Secciones */
+      .section {
+        padding-block: clamp(3.5rem, 7vw, 5.5rem);
+        border-top: 1px solid var(--rule);
+      }
+
+      .section-header {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-bottom: clamp(2rem, 4.5vw, 3.25rem);
+        max-width: 68ch; /* opcional: evita que títulos largos se estiren demasiado */
+      }
+
+      .section-title {
+        font-family: var(--font-serif);
+        font-weight: 400;
+        font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        margin: 0;
+      }
+
+      /* Identidad (filas alternadas con foto pegada a la orilla) */
+      .editorial-rows {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(3.5rem, 7vw, 5.5rem);
+      }
+
+      .editorial-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 52vw);
+        gap: clamp(2rem, 5vw, 5rem);
+        align-items: center;
+      }
+
+      .editorial-row .col-block {
+        padding-inline-start: max(
+          var(--gutter),
+          calc((100vw - var(--container)) / 2 + var(--gutter))
+        );
+      }
+
+      .editorial-row--reverse {
+        grid-template-columns: minmax(0, 52vw) minmax(0, 1fr);
+      }
+
+      .editorial-row--reverse .editorial-media {
+        order: -1;
+      }
+
+      .editorial-row--reverse .col-block {
+        padding-inline-start: 0;
+        padding-inline-end: max(
+          var(--gutter),
+          calc((100vw - var(--container)) / 2 + var(--gutter))
+        );
+      }
+
+      .editorial-media {
+        margin: 0;
+        background-color: #edf2ee;
+      }
+
+      .editorial-media img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .editorial-media--portrait-focus img {
+        object-position: center 15%;
+      }
+
+      .col-block {
+        padding-top: 0.25rem;
+      }
+
+      .col-block > :last-child {
+        margin-bottom: 0;
+      }
+
+      .col-block h3 {
+        font-family: var(--font-serif);
+        font-weight: 400;
+        font-size: 1.65rem;
+        letter-spacing: -0.015em;
+        margin: 0.75rem 0 1rem;
+      }
+
+      .col-block p {
+        margin: 0 0 1.15rem;
+        color: var(--ink-muted);
+        max-width: 54ch;
+      }
+
+      .values-line {
+        margin: 1.5rem 0 0;
+        padding-top: 1rem;
+        border-top: 1px solid var(--rule-soft);
+        font-size: 0.875rem;
+        color: var(--ink);
+        line-height: 1.6;
+      }
+
+      .pastor-note {
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--rule-soft);
+        font-size: 0.875rem;
+        color: var(--ink-muted);
+      }
+
+      .pastor-note strong {
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      /* Lista de ministerios y alianzas */
+      .index-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .index-item {
+        display: grid;
+        grid-template-columns: minmax(0, 140px) minmax(0, 1fr);
+        gap: 0.5rem 2rem;
+        padding-block: 1.15rem;
+        border-bottom: 1px solid var(--rule-soft);
+        align-items: baseline;
+      }
+
+      .index-label {
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--accent-ink);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .index-body strong {
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      .index-body p {
+        margin: 0.2rem 0 0;
+        font-size: 0.9375rem;
+        color: var(--ink-muted);
+      }
+
+      .care-lead {
+        font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+        line-height: 1.7;
+        color: var(--ink);
+        max-width: 66ch;
+        margin: 0 0 2.25rem;
+      }
+
+      .care-lead strong {
+        font-weight: 500;
+      }
+
+      /* Fotografía de lado a lado (full-bleed) al final de Ministerios */
+      .fullbleed-media {
+        margin: clamp(3rem, 6vw, 4.5rem) 0 0;
+      }
+
+      .fullbleed-photo {
+        width: 100%;
+        overflow: hidden;
+        background-color: #edf2ee;
+      }
+
+      .fullbleed-photo img {
+        display: block;
+        width: 100%;
+        max-height: 70vh;
+        min-height: 300px;
+        aspect-ratio: 21 / 9;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      /* Footer */
+      .site-footer {
+        background-color: var(--ink);
+        color: var(--bg);
+        padding-block: clamp(4rem, 8vw, 5.5rem) clamp(2rem, 4vw, 2.75rem);
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr));
+        gap: clamp(2.25rem, 5vw, 4rem);
+        padding-bottom: clamp(3rem, 6vw, 4rem);
+        border-bottom: 1px solid rgba(198, 150, 115, 0.35);
+      }
+
+      .footer-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        color: var(--bg);
+        text-decoration: none;
+        margin-bottom: 1.25rem;
+      }
+
+      .footer-brand svg {
+        width: 28px;
+        height: 28px;
+        color: var(--primary);
+      }
+
+      .footer-brand span {
+        font-family: var(--font-serif);
+        font-size: 1.2rem;
+        font-weight: 400;
+      }
+
+      .footer-quote {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 1.1rem;
+        line-height: 1.5;
+        color: var(--footer-muted);
+        max-width: 34ch;
+        margin: 0;
+      }
+
+      .footer-heading {
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 1.15rem;
+      }
+
+      .footer-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        font-size: 0.9375rem;
+        line-height: 1.65;
+      }
+
+      .footer-list li {
+        margin-bottom: 0.55rem;
+        color: var(--bg);
+      }
+
+      .footer-list .muted {
+        color: var(--footer-muted);
+        display: block;
+        font-size: 0.875rem;
+      }
+
+      .footer-list a {
+        color: var(--bg);
+        text-decoration: underline;
+        text-decoration-color: rgba(198, 150, 115, 0.65);
+        text-underline-offset: 4px;
+      }
+
+      .footer-list a:hover {
+        color: var(--primary);
+        text-decoration-color: var(--primary);
+      }
+
+      .footer-note {
+        color: var(--footer-muted);
+        font-size: 0.8125rem;
+        line-height: 1.5;
+        margin: 1rem 0 0;
+        max-width: 28ch;
+      }
+
+      .footer-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem 2rem;
+        padding-top: 1.75rem;
+        font-size: 0.8125rem;
+        color: var(--footer-muted);
+      }
+
+      /* Responsivo */
+      @media (max-width: 900px) {
+        .hero-grid,
+        .editorial-row,
+        .editorial-row--reverse {
+          grid-template-columns: 1fr;
+        }
+
+        .editorial-row--reverse .editorial-media {
+          order: 0;
+        }
+
+        .editorial-row .col-block,
+        .editorial-row--reverse .col-block {
+          padding-inline: var(--gutter);
+        }
+
+        .footer-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .fullbleed-photo img {
+          aspect-ratio: 4 / 3;
+          min-height: 240px;
+        }
+      }
+
+      @media (max-width: 767px) {
+        .site-nav {
+          display: none;
+        }
+
+        .lang-toggle {
+          border-left: 0;
+          padding-left: 0;
+        }
+
+        .menu-toggle {
+          display: inline-flex;
+          align-items: center;
+        }
+
+        .nav-group {
+          gap: 0.85rem;
+        }
+
+        .index-item {
+          grid-template-columns: 1fr;
+          gap: 0.25rem;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+        }
+      }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Church",
+        "name": "Iglesia Bíblica Camino de Esperanza",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "500 metros sur y 50 metros este del EBAIS",
+          "addressLocality": "Guayabo de Bagaces",
+          "addressRegion": "Guanacaste",
+          "addressCountry": "CR"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 10.7021264,
+          "longitude": -85.2238343
+        },
+        "openingHours": ["Su 09:00-11:00", "We 19:00-20:30"],
+        "sameAs": [
+          "https://www.facebook.com/IglesiaBiblicaCaminodeEsperanza"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="logo-ibce" viewBox="262 258 500 508">
+          <path
+            d="M388.964 264.719C401.138 263.671 423.501 264.449 436.165 264.49L519.288 264.506L599.818 264.483C616.039 264.48 637.087 263.788 652.683 265.888C667.42 267.941 681.611 272.859 694.458 280.365C722.119 296.291 743.741 322.848 751.896 353.877C754.321 363.456 755.809 373.249 756.338 383.117C757.38 400.961 756.75 421.043 756.739 439.107L756.727 534.206L756.487 603.124C756.484 620.063 756.994 637.045 755.198 653.904C750.142 701.368 713.107 743.33 667.02 755.445C685.114 732.449 679.785 711.17 658.589 691.891C629.22 665.179 592.141 651.443 556.414 634.765C538.468 626.388 495.335 610.122 494.463 586.1C497.77 553.985 546.6 546.137 570.343 534.859C584.458 528.155 611.114 515.791 614.494 499.081C616.964 486.872 616.013 466.629 616.019 453.798L615.963 379.055C632.005 378.958 648.048 379.037 664.088 379.292C664.28 371.987 664.086 364.102 664.032 356.753L634.947 356.996C629.167 357.027 621.624 357.255 615.989 356.813C616.105 338.485 615.507 321.503 615.994 302.784C607.83 302.536 599.398 302.652 591.209 302.669C591.495 309.288 591.202 317.528 591.186 324.244C591.201 335.162 591.277 346.08 591.417 356.997C575.287 356.882 559.156 356.861 543.026 356.935C543.145 364.429 543.127 371.925 542.972 379.418L591.147 379.49C591.365 400.315 591.466 421.142 591.448 441.968C591.448 452.113 593.134 476.115 586.783 483.276C566.448 506.202 525.675 510.096 497.342 517.596C473.128 524.007 449.703 528.25 426.191 537.089C397.506 547.652 346.342 569.446 341.869 603.607C338.25 637.392 381.522 658.949 403.751 676.708C436.103 702.554 449.69 731.556 412.48 759.523C371.89 760.38 342.378 757.957 310.009 729.593C285.472 708.298 270.609 677.972 268.81 645.533C267.79 629.501 268.427 608.911 268.445 592.442L268.395 502.117L268.331 426.397C268.273 405.56 267.004 381.655 270.925 361.462C278.808 320.859 310.052 285.243 349.028 271.678C362.035 267.151 375.248 265.534 388.964 264.719Z"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <a
+      class="skip-link"
+      href="#inicio"
+      data-es="Saltar al contenido"
+      data-en="Skip to content"
+      >Saltar al contenido</a
+    >
+
+    <!-- Navegación superior -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a
+          class="brand"
+          href="#inicio"
+          aria-label="Iglesia Bíblica Camino de Esperanza"
+          data-aria-es="Iglesia Bíblica Camino de Esperanza"
+          data-aria-en="Camino de Esperanza Bible Church"
+        >
+          <!-- Logotipo provisional de context/images/logo-ibce.svg -->
+          <svg fill="currentColor" aria-hidden="true">
+            <use href="#logo-ibce" />
+          </svg>
+          <span class="brand-name">Camino de Esperanza</span>
+        </a>
+
+        <div class="nav-group">
+          <nav
+            class="site-nav"
+            aria-label="Principal"
+            data-aria-es="Principal"
+            data-aria-en="Main"
+          >
+            <a href="#identidad" data-es="Identidad" data-en="Identity"
+              >Identidad</a
+            >
+            <a href="#ministerios" data-es="Ministerios" data-en="Ministries"
+              >Ministerios</a
+            >
+            <a
+              href="#obra-social"
+              data-es="Obra social"
+              data-en="Community Care"
+              >Obra social</a
+            >
+            <a href="#contacto" data-es="Visítanos" data-en="Visit Us"
+              >Visítanos</a
+            >
+          </nav>
+
+          <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+            <button
+              class="lang-btn"
+              type="button"
+              data-lang="es"
+              aria-pressed="true"
+              aria-label="Cambiar a español"
+            >
+              ES
+            </button>
+            <span aria-hidden="true" style="color: var(--ink-muted)">/</span>
+            <button
+              class="lang-btn"
+              type="button"
+              data-lang="en"
+              aria-pressed="false"
+              aria-label="Switch to English"
+            >
+              EN
+            </button>
+          </div>
+
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            data-es="Menú"
+            data-en="Menu"
+          >
+            Menú
+          </button>
+        </div>
+      </div>
+
+      <div class="container mobile-drawer" id="mobile-drawer">
+        <a href="#identidad" data-es="Identidad" data-en="Identity"
+          >Identidad</a
+        >
+        <a href="#ministerios" data-es="Ministerios" data-en="Ministries"
+          >Ministerios</a
+        >
+        <a href="#obra-social" data-es="Obra social" data-en="Community Care"
+          >Obra social</a
+        >
+        <a href="#contacto" data-es="Visítanos" data-en="Visit Us">Visítanos</a>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-bg" aria-hidden="true">
+          <img
+            src="../../images/gallery/nosotros_20.png"
+            alt=""
+            width="1800"
+            height="844"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="container">
+          <div class="hero-grid">
+              <div>
+                <p
+                  class="hero-location"
+                  data-es="Guayabo de Bagaces, Guanacaste, Costa Rica"
+                  data-en="Guayabo de Bagaces, Guanacaste, Costa Rica"
+                >
+                  Guayabo de Bagaces, Guanacaste, Costa Rica
+                </p>
+                <h1
+                  data-es="Iglesia Bíblica<br />Camino de Esperanza"
+                  data-en="Camino de Esperanza<br />Bible Church"
+                >
+                  Iglesia Bíblica<br />Camino de Esperanza
+                </h1>
+                <p
+                  class="hero-lead"
+                  data-es="Una iglesia cristiana en Guayabo que enseña la Biblia, forma personas y apoya a las familias de la comunidad."
+                  data-en="A Christian church in Guayabo that teaches the Bible, helps people grow in their faith, and supports local families."
+                >
+                  Una iglesia cristiana en Guayabo que enseña la Biblia, forma
+                  personas y apoya a las familias de la comunidad.
+                </p>
+                <div class="hero-actions">
+                  <a
+                    class="btn-primary"
+                    href="https://docs.google.com/forms/d/e/1FAIpQLScOfvXhiLUKsv11nsDPHeYaNmFvrRtczR_CFmcIkvU9SclyNw/viewform"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-es="Llenar tarjeta de bienvenida"
+                    data-en="Fill out welcome card"
+                    >Llenar tarjeta de bienvenida</a
+                  >
+                  <a
+                    class="link-underlined"
+                    href="https://www.google.com/maps/dir/?api=1&destination=10.7021264,-85.2238343"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-es="Cómo llegar"
+                    data-en="Get directions"
+                    >Cómo llegar</a
+                  >
+                </div>
+              </div>
+
+              <aside
+                class="hero-times"
+                aria-label="Horarios de reunión"
+                data-aria-es="Horarios de reunión"
+                data-aria-en="Gathering times"
+              >
+                <p
+                  class="section-kicker"
+                  data-es="Horarios de reunión"
+                  data-en="Gathering times"
+                >
+                  Horarios de reunión
+                </p>
+                <div class="time-row">
+                  <span class="time-day" data-es="Domingos" data-en="Sundays"
+                    >Domingos</span
+                  >
+                  <div class="time-meta">
+                    <strong>9:00 a.m.</strong>
+                    <span
+                      data-es="Reunión principal (niños y adolescentes)"
+                      data-en="Main service (kids & teens)"
+                      >Reunión principal (niños y adolescentes)</span
+                    >
+                  </div>
+                </div>
+                <div class="time-row">
+                  <span
+                    class="time-day"
+                    data-es="Miércoles"
+                    data-en="Wednesdays"
+                    >Miércoles</span
+                  >
+                  <div class="time-meta">
+                    <strong>7:00 p.m.</strong>
+                    <span data-es="Servicio de oración" data-en="Prayer service"
+                      >Servicio de oración</span
+                    >
+                  </div>
+                </div>
+              </aside>
+            </div>
+        </div>
+      </section>
+
+      <!-- Identidad -->
+      <section class="section" id="identidad">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker" data-es="Identidad" data-en="Identity">
+              Identidad
+            </p>
+            <h2
+              class="section-title"
+              data-es="Una iglesia basada en la Biblia y abierta a todos"
+              data-en="A church grounded in the Bible and open to everyone"
+            >
+              Una iglesia basada en la Biblia y abierta a todos
+            </h2>
+          </div>
+        </div>
+
+        <div class="editorial-rows">
+          <article class="editorial-row">
+            <div class="col-block">
+              <p
+                class="section-kicker"
+                data-es="Qué creemos"
+                data-en="What we believe"
+              >
+                Qué creemos
+              </p>
+              <h3
+                data-es="Seguir a Jesucristo en la fe y en el servicio"
+                data-en="Following Jesus in faith and everyday service"
+              >
+                Seguir a Jesucristo en la fe y en el servicio
+              </h3>
+              <p
+                data-es="Creemos que la fe en Jesús transforma tanto la vida personal como la de la comunidad. Buscamos compartir su mensaje, aprender juntos de la Biblia, formar líderes y ayudar de forma práctica a quienes lo necesitan."
+                data-en="We believe faith in Jesus transforms both personal life and the community around us. We share his message, learn from the Bible together, develop leaders, and offer practical help to those in need."
+              >
+                Creemos que la fe en Jesús transforma tanto la vida personal
+                como la de la comunidad. Buscamos compartir su mensaje, aprender
+                juntos de la Biblia, formar líderes y ayudar de forma práctica a
+                quienes lo necesitan.
+              </p>
+
+              <p
+                class="values-line"
+                data-es="Respeto, integridad, compromiso, amor, cooperación, esfuerzo, lealtad y responsabilidad."
+                data-en="Respect, integrity, commitment, love, cooperation, diligence, loyalty, and accountability."
+              >
+                Respeto, integridad, compromiso, amor, cooperación, esfuerzo,
+                lealtad y responsabilidad.
+              </p>
+            </div>
+
+            <figure class="editorial-media">
+              <img
+                src="../../images/gallery/nosotros_13.jpg"
+                alt="Congregación de pie durante un tiempo de alabanza y adoración"
+                data-alt-es="Congregación de pie durante un tiempo de alabanza y adoración"
+                data-alt-en="Congregation standing together during worship"
+                loading="lazy"
+              />
+            </figure>
+          </article>
+
+          <article class="editorial-row editorial-row--reverse">
+            <div class="col-block">
+              <p
+                class="section-kicker"
+                data-es="Historia y liderazgo"
+                data-en="History & leadership"
+              >
+                Historia y liderazgo
+              </p>
+              <h3 data-es="Cómo comenzamos" data-en="How we started">
+                Cómo comenzamos
+              </h3>
+              <p
+                data-es="Comenzamos en 1996 visitando casas en la comunidad para compartir el mensaje cristiano. El 4 de junio de 2000 quedamos establecidos formalmente como iglesia, afiliada a la Asociación de Iglesias Bíblicas Costarricenses (AIBC), y en febrero de 2004 nos constituimos legalmente como Asociación Cristiana Camino de Esperanza para nuestra administración jurídica."
+                data-en="We started in 1996 by visiting local homes to share the Christian message. On June 4, 2000, we were formally established as a church affiliated with the Association of Costa Rican Bible Churches (AIBC), and in February 2004 we were legally incorporated as the Christian Association Camino de Esperanza for legal administration."
+              >
+                Comenzamos en 1996 visitando casas en la comunidad para
+                compartir el mensaje cristiano. El 4 de junio de 2000 quedamos
+                establecidos formalmente como iglesia, afiliada a la Asociación
+                de Iglesias Bíblicas Costarricenses (AIBC), y en febrero de 2004
+                nos constituimos legalmente como Asociación Cristiana Camino de
+                Esperanza para nuestra administración jurídica.
+              </p>
+
+              <p class="pastor-note">
+                <strong data-es="Pastor a cargo:" data-en="Lead pastor:"
+                  >Pastor a cargo:</strong
+                >
+                Bolívar Danilo Mejías Rojas,
+                <span
+                  data-es="al frente de la iglesia desde sus inicios."
+                  data-en="leading the church since its earliest days."
+                  >al frente de la iglesia desde sus inicios.</span
+                >
+              </p>
+            </div>
+
+            <figure class="editorial-media editorial-media--portrait-focus">
+              <img
+                src="../../images/gallery/pastos_danilo_wife.jpg"
+                alt="Pastor Bolívar Danilo Mejías Rojas junto a su esposa"
+                data-alt-es="Pastor Bolívar Danilo Mejías Rojas junto a su esposa"
+                data-alt-en="Pastor Bolívar Danilo Mejías Rojas with his wife"
+                loading="lazy"
+              />
+            </figure>
+          </article>
+        </div>
+      </section>
+
+      <!-- Ministerios -->
+      <section class="section" id="ministerios">
+        <div class="container">
+          <div class="section-header">
+            <p
+              class="section-kicker"
+              data-es="Ministerios"
+              data-en="Ministries"
+            >
+              Ministerios
+            </p>
+            <h2
+              class="section-title"
+              data-es="Grupos y áreas de participación"
+              data-en="Groups and ways to participate"
+            >
+              Grupos y áreas de participación
+            </h2>
+          </div>
+
+          <ul class="index-list">
+            <li class="index-item">
+              <span class="index-label" data-es="Etapas" data-en="Generations"
+                >Etapas</span
+              >
+              <div class="index-body">
+                <strong
+                  data-es="Niños, adolescentes, jóvenes, mujeres, caballeros y adultos mayores"
+                  data-en="Children, teens, young adults, women, men, and seniors"
+                  >Niños, adolescentes, jóvenes, mujeres, caballeros y adultos
+                  mayores</strong
+                >
+                <p
+                  data-es="Grupos por edad para estudiar la Biblia, apoyarse y compartir."
+                  data-en="Age-based groups to study the Bible, support one another, and connect."
+                >
+                  Grupos por edad para estudiar la Biblia, apoyarse y compartir.
+                </p>
+              </div>
+            </li>
+            <li class="index-item">
+              <span class="index-label" data-es="Formación" data-en="Formation"
+                >Formación</span
+              >
+              <div class="index-body">
+                <strong
+                  data-es="Predicación, estudios bíblicos y formación cristiana"
+                  data-en="Preaching, Bible studies, and Christian growth"
+                  >Predicación, estudios bíblicos y formación cristiana</strong
+                >
+                <p
+                  data-es="Aprendizaje continuo basado en la Biblia para aplicarlo en la vida diaria."
+                  data-en="Ongoing learning based on the Bible and applied to everyday life."
+                >
+                  Aprendizaje continuo basado en la Biblia para aplicarlo en la
+                  vida diaria.
+                </p>
+              </div>
+            </li>
+            <li class="index-item">
+              <span class="index-label" data-es="Servicio" data-en="Service"
+                >Servicio</span
+              >
+              <div class="index-body">
+                <strong
+                  data-es="Música, formación de líderes y administración"
+                  data-en="Music, leadership training, and administration"
+                  >Música, formación de líderes y administración</strong
+                >
+                <p
+                  data-es="Equipos de voluntarios que apoyan la organización y las actividades de la iglesia."
+                  data-en="Volunteer teams who help run and organize church activities."
+                >
+                  Equipos de voluntarios que apoyan la organización y las
+                  actividades de la iglesia.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="fullbleed-media">
+          <div class="fullbleed-photo">
+            <img
+              src="../../images/gallery/nosotros_16.jpg"
+              alt="Entrada del templo con el cartel Bienvenidos a Casa"
+              data-alt-es="Entrada del templo con el cartel Bienvenidos a Casa"
+              data-alt-en="Sanctuary entrance featuring the Welcome Home sign"
+              loading="lazy"
+            />
+          </div>
+        </figure>
+      </section>
+
+      <!-- Obra social y alianzas -->
+      <section class="section" id="obra-social">
+        <div class="container">
+          <div class="section-header">
+            <p
+              class="section-kicker"
+              data-es="Obra social"
+              data-en="Community Care"
+            >
+              Obra social
+            </p>
+            <h2
+              class="section-title"
+              data-es="Apoyo a las familias de la zona y alianzas"
+              data-en="Support for local families and partnerships"
+            >
+              Apoyo a las familias de la zona y alianzas
+            </h2>
+          </div>
+
+          <p
+            class="care-lead"
+            data-es="Durante más de <strong>25 años</strong> en Guayabo y comunidades vecinas, hemos apoyado a hogares con necesidades mediante alianzas formales. Cada mes entregamos alimentos básicos a <strong>15 familias</strong> calificadas junto al Banco de Alimentos de Costa Rica, además de <strong>10 bolsas mensuales</strong> adicionales con Beyond the Known (BTK)."
+            data-en="For more than <strong>25 years</strong> in Guayabo and neighboring communities, we have supported households in need through formal partnerships. Every month we deliver staple food to <strong>15 qualifying families</strong> with Banco de Alimentos de Costa Rica, plus <strong>10 additional monthly bags</strong> with Beyond the Known (BTK)."
+          >
+            Durante más de <strong>25 años</strong> en Guayabo y comunidades
+            vecinas, hemos apoyado a hogares con necesidades mediante alianzas
+            formales. Cada mes entregamos alimentos básicos a
+            <strong>15 familias</strong> calificadas junto al Banco de Alimentos
+            de Costa Rica, además de
+            <strong>10 bolsas mensuales</strong> adicionales con Beyond the
+            Known (BTK).
+          </p>
+
+          <ul class="index-list">
+            <li class="index-item">
+              <span class="index-label">Fundación Do It</span>
+              <div class="index-body">
+                <p
+                  data-es="Gestión y entrega de sillas de ruedas y equipo ortopédico sin costo para personas con discapacidad."
+                  data-en="Sourcing and providing wheelchairs and orthopedic equipment at no cost for people with disabilities."
+                >
+                  Gestión y entrega de sillas de ruedas y equipo ortopédico sin
+                  costo para personas con discapacidad.
+                </p>
+              </div>
+            </li>
+            <li class="index-item">
+              <span class="index-label">Misión Activación</span>
+              <div class="index-body">
+                <p
+                  data-es="Apoyo con alimentos, ropa y artículos para el hogar destinados a familias vulnerables."
+                  data-en="Support with food, clothing, and household essentials for vulnerable families."
+                >
+                  Apoyo con alimentos, ropa y artículos para el hogar destinados
+                  a familias vulnerables.
+                </p>
+              </div>
+            </li>
+            <li class="index-item">
+              <span class="index-label">Árbol de Vida</span>
+              <div class="index-body">
+                <p
+                  data-es="Más de 15 años de alianza en estudios bíblicos y capacitación de líderes locales."
+                  data-en="More than 15 years partnering in Bible studies and local leadership training."
+                >
+                  Más de 15 años de alianza en estudios bíblicos y capacitación
+                  de líderes locales.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" id="contacto">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a class="footer-brand" href="#inicio">
+              <svg fill="currentColor" aria-hidden="true">
+                <use href="#logo-ibce" />
+              </svg>
+              <span>Camino de Esperanza</span>
+            </a>
+            <p
+              class="footer-quote"
+              data-es="«El crecimiento de la iglesia no se mide por lo que tiene, sino por lo que puede dar.»"
+              data-en="“The growth of the church is not measured by what it owns, but by what it can give.”"
+            >
+              «El crecimiento de la iglesia no se mide por lo que tiene, sino
+              por lo que puede dar.»
+            </p>
+          </div>
+
+          <div>
+            <h3 class="footer-heading" data-es="Horarios" data-en="Times">
+              Horarios
+            </h3>
+            <ul class="footer-list">
+              <li>
+                <span data-es="Domingos, 9:00 a.m." data-en="Sundays, 9:00 a.m."
+                  >Domingos, 9:00 a.m.</span
+                >
+                <span
+                  class="muted"
+                  data-es="Reunión principal (niños y adolescentes)"
+                  data-en="Main service (kids & teens)"
+                  >Reunión principal (niños y adolescentes)</span
+                >
+              </li>
+              <li>
+                <span
+                  data-es="Miércoles, 7:00 p.m."
+                  data-en="Wednesdays, 7:00 p.m."
+                  >Miércoles, 7:00 p.m.</span
+                >
+                <span
+                  class="muted"
+                  data-es="Servicio de oración"
+                  data-en="Prayer service"
+                  >Servicio de oración</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading" data-es="Dirección" data-en="Location">
+              Dirección
+            </h3>
+            <ul class="footer-list">
+              <li>
+                Guayabo de Bagaces<br />
+                Guanacaste, Costa Rica
+                <span
+                  class="muted"
+                  data-es="500 metros sur y 50 metros este del EBAIS"
+                  data-en="500 m south and 50 m east of the EBAIS clinic"
+                  >500 metros sur y 50 metros este del EBAIS</span
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.google.com/maps/place/Iglesia+B%C3%ADblica+Camino+de+Esperanza/@10.7016837,-85.2250672,17.71z/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-es="Ver en Google Maps"
+                  data-en="Open in Google Maps"
+                  >Ver en Google Maps</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading" data-es="Contacto" data-en="Contact">
+              Contacto
+            </h3>
+            <ul class="footer-list">
+              <li>
+                <a
+                  href="https://www.facebook.com/IglesiaBiblicaCaminodeEsperanza"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Facebook</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://docs.google.com/forms/d/e/1FAIpQLScOfvXhiLUKsv11nsDPHeYaNmFvrRtczR_CFmcIkvU9SclyNw/viewform"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-es="Llenar tarjeta de bienvenida"
+                  data-en="Fill out welcome card"
+                  >Llenar tarjeta de bienvenida</a
+                >
+              </li>
+            </ul>
+            <p
+              class="footer-note"
+              data-es="Únicos canales oficiales. No solicitamos dinero ni datos personales por mensaje."
+              data-en="Our only official channels. We never ask for money or personal details by message."
+            >
+              Únicos canales oficiales. No solicitamos dinero ni datos
+              personales por mensaje.
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span
+            data-es="© 2026 Asociación Cristiana Camino de Esperanza, afiliada a la AIBC"
+            data-en="© 2026 Christian Association Camino de Esperanza, affiliated with AIBC"
+            >© 2026 Asociación Cristiana Camino de Esperanza, afiliada a la
+            AIBC</span
+          >
+          <span
+            data-es="Inscrita en el Registro de Asociaciones, Costa Rica"
+            data-en="Registered nonprofit association, Costa Rica"
+            >Inscrita en el Registro de Asociaciones, Costa Rica</span
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const langButtons = document.querySelectorAll(".lang-btn");
+        const translatables = document.querySelectorAll("[data-es][data-en]");
+        const altImages = document.querySelectorAll(
+          "img[data-alt-es][data-alt-en]",
+        );
+        const ariaLabels = document.querySelectorAll(
+          "[data-aria-es][data-aria-en]",
+        );
+        const titleEl = document.querySelector("title[data-es][data-en]");
+        const menuBtn = document.querySelector(".menu-toggle");
+        const drawer = document.getElementById("mobile-drawer");
+
+        function setLang(lang) {
+          const next = lang === "en" ? "en" : "es";
+          document.documentElement.lang = next;
+
+          langButtons.forEach((btn) => {
+            btn.setAttribute(
+              "aria-pressed",
+              btn.dataset.lang === next ? "true" : "false",
+            );
+          });
+
+          translatables.forEach((el) => {
+            const val = el.dataset[next];
+            if (val !== undefined && el.tagName !== "TITLE") {
+              el.innerHTML = val;
+            }
+          });
+
+          if (titleEl && titleEl.dataset[next]) {
+            document.title = titleEl.dataset[next];
+          }
+
+          altImages.forEach((img) => {
+            img.alt = img.dataset[next === "en" ? "altEn" : "altEs"];
+          });
+
+          ariaLabels.forEach((el) => {
+            el.setAttribute(
+              "aria-label",
+              el.dataset[next === "en" ? "ariaEn" : "ariaEs"],
+            );
+          });
+
+          try {
+            localStorage.setItem("ibce-lang", next);
+          } catch (e) {
+            /* almacenamiento no disponible */
+          }
+        }
+
+        langButtons.forEach((btn) => {
+          btn.addEventListener("click", () => setLang(btn.dataset.lang));
+        });
+
+        let saved = "es";
+        try {
+          saved = localStorage.getItem("ibce-lang") || "es";
+        } catch (e) {
+          saved = "es";
+        }
+        setLang(saved);
+
+        if (menuBtn && drawer) {
+          menuBtn.addEventListener("click", () => {
+            const open = drawer.classList.toggle("is-open");
+            menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+
+          drawer.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+              drawer.classList.remove("is-open");
+              menuBtn.setAttribute("aria-expanded", "false");
+            });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

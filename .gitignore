@@ -1,0 +1,10 @@
+# Dependencias y build de la app Astro (src/landing)
+src/landing/node_modules/
+src/landing/dist/
+src/landing/.astro/
+
+# Entorno y sistema
+.env
+.env.*
+.DS_Store
+Thumbs.db
