@@ -15,7 +15,7 @@ export const SITE = {
 
 export const LINKS = {
   mapsPlace:
-    "https://www.google.com/maps/place/Iglesia+B%C3%ADblica+Camino+de+Esperanza/@10.7016837,-85.2250672,17.71z/",
+    "https://www.google.com/maps/place/Iglesia+B%C3%ADblica+Camino+de+Esperanza/@10.7016837,-85.2250672,17z/data=!4m6!3m5!1s0x8f755c4ecfbd6e27:0x1124288e4fe24a47!8m2!3d10.7021264!4d-85.2238343!16s%2Fg%2F11c1pdxk9j?entry=ttu",
   mapsEmbed:
     "https://www.google.com/maps?q=10.7021264,-85.2238343&z=16&output=embed",
   mapsDirections:
