@@ -12,7 +12,7 @@ const errors = [];
 
 const EXPECTED_IMAGE_KEYS = ["hero", "worship", "pastor", "entrance"];
 const EXPECTED_LOGO_KEYS = ["color", "black", "white"];
-const EXPECTED_WIDTHS = [640, 1280, 1600];
+const EXPECTED_WIDTHS = [640, 960, 1280, 1600];
 
 const EXPECTED_IMAGE_BASES = [
   "nosotros_20",
@@ -255,5 +255,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  "Assets validados correctamente (12 WebP, 3 SVG, rutas, srcset, dimensiones, carga y alt).",
+  "Assets validados correctamente (16 WebP, 3 SVG, rutas, srcset, dimensiones, carga y alt).",
 );

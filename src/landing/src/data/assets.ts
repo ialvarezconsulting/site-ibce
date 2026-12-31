@@ -30,7 +30,7 @@ export type ImageAltKey = keyof Dictionary["images"];
  *
  * Reglas:
  * - `src` es el fallback de 1280 px y `srcset` declara los buckets
- *   `640w`, `1280w` y `1600w` (WebP, sin `<picture>` ni otros formatos).
+ *   `640w`, `960w`, `1280w` y `1600w` (WebP, sin `<picture>` ni otros formatos).
  * - `width` y `height` son las dimensiones intrínsecas del original para
  *   fijar la relación de aspecto y evitar CLS; el recorte visual se aplica
  *   por CSS (`aspect-ratio` + `object-fit: cover`).
@@ -82,7 +82,7 @@ export const IMAGES = {
   hero: {
     src: withBase("/images/nosotros_20-1280w.webp"),
     srcset: srcsetWithBase(
-      "/images/nosotros_20-640w.webp 640w, /images/nosotros_20-1280w.webp 1280w, /images/nosotros_20-1600w.webp 1600w",
+      "/images/nosotros_20-640w.webp 640w, /images/nosotros_20-960w.webp 960w, /images/nosotros_20-1280w.webp 1280w, /images/nosotros_20-1600w.webp 1600w",
     ),
     sizes: "100vw",
     width: 1774,
@@ -95,7 +95,7 @@ export const IMAGES = {
   worship: {
     src: withBase("/images/nosotros_13-1280w.webp"),
     srcset: srcsetWithBase(
-      "/images/nosotros_13-640w.webp 640w, /images/nosotros_13-1280w.webp 1280w, /images/nosotros_13-1600w.webp 1600w",
+      "/images/nosotros_13-640w.webp 640w, /images/nosotros_13-960w.webp 960w, /images/nosotros_13-1280w.webp 1280w, /images/nosotros_13-1600w.webp 1600w",
     ),
     sizes: "(max-width: 900px) 100vw, 52vw",
     width: 1484,
@@ -107,7 +107,7 @@ export const IMAGES = {
   pastor: {
     src: withBase("/images/pastos_danilo_wife-1280w.webp"),
     srcset: srcsetWithBase(
-      "/images/pastos_danilo_wife-640w.webp 640w, /images/pastos_danilo_wife-1280w.webp 1280w, /images/pastos_danilo_wife-1600w.webp 1600w",
+      "/images/pastos_danilo_wife-640w.webp 640w, /images/pastos_danilo_wife-960w.webp 960w, /images/pastos_danilo_wife-1280w.webp 1280w, /images/pastos_danilo_wife-1600w.webp 1600w",
     ),
     sizes: "(max-width: 900px) 100vw, 52vw",
     width: 1356,
@@ -119,7 +119,7 @@ export const IMAGES = {
   entrance: {
     src: withBase("/images/nosotros_16-1280w.webp"),
     srcset: srcsetWithBase(
-      "/images/nosotros_16-640w.webp 640w, /images/nosotros_16-1280w.webp 1280w, /images/nosotros_16-1600w.webp 1600w",
+      "/images/nosotros_16-640w.webp 640w, /images/nosotros_16-960w.webp 960w, /images/nosotros_16-1280w.webp 1280w, /images/nosotros_16-1600w.webp 1600w",
     ),
     sizes: "100vw",
     width: 1484,

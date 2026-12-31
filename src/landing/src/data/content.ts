@@ -148,8 +148,8 @@ export const es: Dictionary = {
     brandLabel: "Iglesia Bíblica Camino de Esperanza",
     navLabel: "Principal",
     languageGroupLabel: "Idioma / Language",
-    switchToSpanish: "Cambiar a español",
-    switchToEnglish: "Switch to English",
+    switchToSpanish: "ES: Cambiar a español",
+    switchToEnglish: "EN: Switch to English",
     heroTimesLabel: "Horarios de reunión",
   },
   actions: {
@@ -290,8 +290,8 @@ export const en: Dictionary = {
     brandLabel: "Camino de Esperanza Bible Church",
     navLabel: "Main",
     languageGroupLabel: "Idioma / Language",
-    switchToSpanish: "Switch to Spanish",
-    switchToEnglish: "Switch to English",
+    switchToSpanish: "ES: Switch to Spanish",
+    switchToEnglish: "EN: Switch to English",
     heroTimesLabel: "Gathering times",
   },
   actions: {

@@ -1,5 +1,12 @@
 ---
 import "../styles/global.css";
+import "@fontsource/dm-sans/latin-400.css";
+import "@fontsource/dm-sans/latin-500.css";
+import "@fontsource/dm-sans/latin-600.css";
+import "@fontsource/dm-sans/latin-400-italic.css";
+import "@fontsource/newsreader/latin-400.css";
+import "@fontsource/newsreader/latin-500.css";
+import "@fontsource/newsreader/latin-400-italic.css";
 import { es, en } from "../data/content";
 import { SITE, LINKS } from "../data/site";
 
@@ -157,12 +164,6 @@ const structuredData = {
       data-en={titleEn}
     />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body>
     <slot />

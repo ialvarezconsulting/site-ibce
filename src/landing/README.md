@@ -42,7 +42,8 @@ npm run preview
 - `src/components/`: secciones `Header`, `Hero`, `Identidad`, `Ministerios`, `ObraSocial` y `Footer`.
 - `src/layouts/BaseLayout.astro`: metadatos bilingües, canonical, Open Graph/Twitter, JSON-LD (`Church`), favicon y carga de estilos/scripts.
 - `src/pages/robots.txt.ts`: genera `/robots.txt` con la URL del sitemap según `site` y `base`.
-- `public/images/`: fotos optimizadas en WebP (`640w`, `1280w`, `1600w`) y assets SEO (`og-cover.jpg` 1200×630, `apple-touch-icon.png`, `favicon-32x32.png`).
+- `public/images/`: fotos optimizadas en WebP (`640w`, `960w`, `1280w`, `1600w`) y assets SEO (`og-cover.jpg` 1200×630, `apple-touch-icon.png`, `favicon-32x32.png`).
+- Fuentes `DM Sans` y `Newsreader` autoalojadas con `@fontsource` (sin peticiones a Google Fonts).
 - Sitemap: generado por `@astrojs/sitemap` en `dist/sitemap-index.xml` y `dist/sitemap-0.xml`.
 - `src/scripts/main.ts`: cambio de idioma con persistencia en `localStorage` (`ibce-lang`), apertura/cierre del menú móvil y cierre con `Escape`.
 - `public/images/`: fotos optimizadas en WebP (`640w`, `1280w`, `1600w`).
