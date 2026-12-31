@@ -21,8 +21,8 @@ import { SITE } from "../data/site";
   </div>
 
   <div class="editorial-rows">
-    <article class="editorial-row">
-      <div class="col-block">
+    <article class="editorial-row" data-reveal-row>
+      <div class="col-block" data-reveal="left">
         <p
           class="section-kicker"
           data-es={es.identity.believe.kicker}
@@ -43,7 +43,7 @@ import { SITE } from "../data/site";
         >
       </div>
 
-      <figure class="editorial-media">
+      <figure class="editorial-media" data-reveal="right">
         <img
           src={IMAGES.worship.src}
           srcset={IMAGES.worship.srcset}
@@ -59,8 +59,8 @@ import { SITE } from "../data/site";
       </figure>
     </article>
 
-    <article class="editorial-row editorial-row--reverse">
-      <div class="col-block">
+    <article class="editorial-row editorial-row--reverse" data-reveal-row>
+      <div class="col-block" data-reveal="right">
         <p
           class="section-kicker"
           data-es={es.identity.history.kicker}
@@ -89,7 +89,10 @@ import { SITE } from "../data/site";
         </p>
       </div>
 
-      <figure class="editorial-media editorial-media--portrait-focus">
+      <figure
+        class="editorial-media editorial-media--portrait-focus"
+        data-reveal="left"
+      >
         <img
           src={IMAGES.pastor.src}
           srcset={IMAGES.pastor.srcset}
@@ -106,6 +109,45 @@ import { SITE } from "../data/site";
     </article>
   </div>
 </section>
+
+<script>
+  function initIdentityReveal(): void {
+    const root = document.querySelector<HTMLElement>(".editorial-rows");
+    if (!root) return;
+
+    const rows = root.querySelectorAll<HTMLElement>("[data-reveal-row]");
+    if (rows.length === 0) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!("IntersectionObserver" in window)) return;
+
+    root.dataset.revealReady = "";
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-revealed");
+          observer.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.15,
+        rootMargin: "0px 0px -8% 0px",
+      },
+    );
+
+    rows.forEach((row) => observer.observe(row));
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initIdentityReveal, {
+      once: true,
+    });
+  } else {
+    initIdentityReveal();
+  }
+</script>
 
 <style>
   /* Secciones */
@@ -234,6 +276,31 @@ import { SITE } from "../data/site";
   .pastor-note strong {
     color: var(--ink);
     font-weight: 500;
+  }
+
+  /* Entrada al hacer scroll: solo con JS activo y movimiento permitido */
+  @media (prefers-reduced-motion: no-preference) {
+    .editorial-rows[data-reveal-ready] [data-reveal] {
+      opacity: 0;
+      transition:
+        opacity 0.5s ease-out,
+        transform 0.55s ease-out;
+    }
+
+    .editorial-rows[data-reveal-ready] [data-reveal="left"] {
+      transform: translateX(-1.75rem);
+    }
+
+    .editorial-rows[data-reveal-ready] [data-reveal="right"] {
+      transform: translateX(1.75rem);
+    }
+
+    .editorial-rows[data-reveal-ready]
+      .editorial-row.is-revealed
+      [data-reveal] {
+      opacity: 1;
+      transform: translateX(0);
+    }
   }
 
   @media (max-width: 900px) {
