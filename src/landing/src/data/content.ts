@@ -277,7 +277,7 @@ export const es: Dictionary = {
   },
   images: {
     worshipAlt: "Congregación de pie durante un tiempo de alabanza y adoración",
-    pastorAlt: "Pastor Bolívar Danilo Mejías Rojas junto a su esposa",
+    pastorAlt: "Pastor Bolívar Danilo Mejías Rojas junto a su esposa Maritza Elizondo Muñoz",
     entranceAlt: "Entrada del templo con el cartel Bienvenidos a Casa",
   },
 };
@@ -419,7 +419,7 @@ export const en: Dictionary = {
   },
   images: {
     worshipAlt: "Congregation standing together during worship",
-    pastorAlt: "Pastor Bolívar Danilo Mejías Rojas with his wife",
+    pastorAlt: "Pastor Bolívar Danilo Mejías Rojas with his wife Maritza Elizondo Muñoz",
     entranceAlt: "Sanctuary entrance featuring the Welcome Home sign",
   },
 };
