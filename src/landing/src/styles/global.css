@@ -82,11 +82,17 @@ main:focus {
   font-size: 0.875rem;
   font-weight: 500;
   z-index: 100;
+  transition: background-color 160ms ease;
 }
 
 .skip-link:focus {
   left: 1rem;
   top: 1rem;
+}
+
+.skip-link:hover,
+.skip-link:focus-visible {
+  background-color: #49ab6e;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -132,6 +132,12 @@ import { LOGOS } from "../data/assets";
     text-decoration: none;
     color: var(--ink);
     flex-shrink: 0;
+    transition: color 160ms ease;
+  }
+
+  .brand:hover,
+  .brand:focus-visible {
+    color: var(--accent-ink);
   }
 
   .brand-logo {
@@ -170,7 +176,8 @@ import { LOGOS } from "../data/assets";
     transition: color 160ms ease;
   }
 
-  .site-nav a:hover {
+  .site-nav a:hover,
+  .site-nav a:focus-visible {
     color: var(--ink);
   }
 
@@ -195,6 +202,15 @@ import { LOGOS } from "../data/assets";
     color: var(--ink-muted);
     cursor: pointer;
     border-bottom: 1px solid transparent;
+    transition:
+      color 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .lang-btn:hover,
+  .lang-btn:focus-visible {
+    color: var(--ink);
+    border-bottom-color: var(--accent-ink);
   }
 
   .lang-btn[aria-pressed="true"] {
@@ -219,6 +235,15 @@ import { LOGOS } from "../data/assets";
     letter-spacing: 0.08em;
     text-transform: uppercase;
     cursor: pointer;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .menu-toggle:hover,
+  .menu-toggle:focus-visible {
+    background-color: #edf2ee;
+    border-color: var(--ink);
   }
 
   .mobile-drawer {
@@ -239,6 +264,12 @@ import { LOGOS } from "../data/assets";
     font-size: 1.35rem;
     text-decoration: none;
     border-bottom: 1px solid var(--rule-soft);
+    transition: color 160ms ease;
+  }
+
+  .mobile-drawer a:hover,
+  .mobile-drawer a:focus-visible {
+    color: var(--accent-ink);
   }
 
   .mobile-drawer a:last-child {
