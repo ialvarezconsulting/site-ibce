@@ -31,7 +31,10 @@ const ogImageURL = assetURL("images/og-cover.jpg");
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Church",
+  // `Church` es el tipo preciso, pero Google no tiene rich result para él
+  // (cuelga de PlaceOfWorship, no de LocalBusiness). Se añade `LocalBusiness`
+  // como tipo secundario para que el Rich Results Test lo detecte.
+  "@type": ["Church", "LocalBusiness"],
   name: SITE.name,
   alternateName: SITE.shortName,
   url: canonicalURL,
