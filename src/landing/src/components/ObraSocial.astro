@@ -4,7 +4,7 @@ import { es, en } from "../data/content";
 
 <section class="section" id="obra-social">
   <div class="container">
-    <div class="section-header">
+    <div class="section-header" data-reveal="left">
       <p
         class="section-kicker"
         data-es={es.communityCare.kicker}
@@ -17,7 +17,7 @@ import { es, en } from "../data/content";
       >
     </div>
 
-    <p class="care-lead">
+    <p class="care-lead" data-reveal="left">
       <span
         data-es={es.communityCare.lead.beforeYears}
         data-en={en.communityCare.lead.beforeYears}
@@ -55,7 +55,7 @@ import { es, en } from "../data/content";
       >
     </p>
 
-    <ul class="index-list">
+    <ul class="index-list" data-reveal="right">
       <li class="index-item">
         <span
           class="index-label"
@@ -106,9 +106,48 @@ import { es, en } from "../data/content";
       </li>
     </ul>
 
-    {/* Fotos reales de obra social pendientes de originales aprobados (entrega de alimentos/sillas). Añadir variantes en public/images, claves de alt en es/en, entrada en IMAGES y aquí el par asimétrico. */}
+    {/* Fotos reales de obra social pendientes de originales aprobados (entrega de alimentos/sillas). Añadir variantes en public/images, claves de alt en es/en, entrada en IMAGES y aquí el par asimétrico con data-reveal="right". */}
   </div>
 </section>
+
+<script>
+  function initCommunityCareReveal(): void {
+    const section = document.querySelector<HTMLElement>("#obra-social");
+    if (!section) return;
+
+    const targets = section.querySelectorAll<HTMLElement>("[data-reveal]");
+    if (targets.length === 0) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!("IntersectionObserver" in window)) return;
+
+    section.dataset.revealReady = "";
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-revealed");
+          observer.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.15,
+        rootMargin: "0px 0px -8% 0px",
+      },
+    );
+
+    targets.forEach((target) => observer.observe(target));
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initCommunityCareReveal, {
+      once: true,
+    });
+  } else {
+    initCommunityCareReveal();
+  }
+</script>
 
 <style>
   /* Secciones */
@@ -185,6 +224,30 @@ import { es, en } from "../data/content";
 
   .care-lead strong {
     font-weight: 500;
+  }
+
+  /* Entrada al hacer scroll: solo con JS activo y movimiento permitido */
+  @media (prefers-reduced-motion: no-preference) {
+    .section[data-reveal-ready] [data-reveal] {
+      opacity: 0;
+      transition:
+        opacity 0.5s ease-out,
+        transform 0.55s ease-out;
+    }
+
+    .section[data-reveal-ready] [data-reveal="left"] {
+      transform: translateX(-1.25rem);
+    }
+
+    .section[data-reveal-ready] [data-reveal="right"] {
+      transform: translateX(1.25rem);
+      transition-delay: 80ms;
+    }
+
+    .section[data-reveal-ready] [data-reveal].is-revealed {
+      opacity: 1;
+      transform: translateX(0);
+    }
   }
 
   @media (max-width: 767px) {
