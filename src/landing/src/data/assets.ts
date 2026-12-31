@@ -1,5 +1,27 @@
 import type { Dictionary } from "./content";
 
+/**
+ * Prefijo público según `base` de Astro (p. ej. `/site-ibce` en GitHub Pages
+ * de proyecto). En Node (validadores) `import.meta.env` no existe y la base
+ * queda vacía, por lo que las rutas siguen empezando por `/images/` y
+ * `/logos/` tal como espera `scripts/validate-assets.mjs`.
+ */
+const BASE = (
+  (import.meta as ImportMeta & { env?: { BASE_URL?: string } }).env
+    ?.BASE_URL ?? "/"
+).replace(/\/$/, "");
+
+const withBase = (path: string): string => `${BASE}${path}`;
+
+const srcsetWithBase = (value: string): string =>
+  value
+    .split(", ")
+    .map((entry) => {
+      const [path, descriptor] = entry.split(" ");
+      return `${withBase(path)} ${descriptor}`;
+    })
+    .join(", ");
+
 export type ImageKey = "hero" | "worship" | "pastor" | "entrance";
 export type ImageAltKey = keyof Dictionary["images"];
 
@@ -58,9 +80,10 @@ export interface ResponsiveImage {
  */
 export const IMAGES = {
   hero: {
-    src: "/images/nosotros_20-1280w.webp",
-    srcset:
+    src: withBase("/images/nosotros_20-1280w.webp"),
+    srcset: srcsetWithBase(
       "/images/nosotros_20-640w.webp 640w, /images/nosotros_20-1280w.webp 1280w, /images/nosotros_20-1600w.webp 1600w",
+    ),
     sizes: "100vw",
     width: 1774,
     height: 887,
@@ -70,9 +93,10 @@ export const IMAGES = {
     altKey: null,
   },
   worship: {
-    src: "/images/nosotros_13-1280w.webp",
-    srcset:
+    src: withBase("/images/nosotros_13-1280w.webp"),
+    srcset: srcsetWithBase(
       "/images/nosotros_13-640w.webp 640w, /images/nosotros_13-1280w.webp 1280w, /images/nosotros_13-1600w.webp 1600w",
+    ),
     sizes: "(max-width: 900px) 100vw, 52vw",
     width: 1484,
     height: 1113,
@@ -81,9 +105,10 @@ export const IMAGES = {
     altKey: "worshipAlt",
   },
   pastor: {
-    src: "/images/pastos_danilo_wife-1280w.webp",
-    srcset:
+    src: withBase("/images/pastos_danilo_wife-1280w.webp"),
+    srcset: srcsetWithBase(
       "/images/pastos_danilo_wife-640w.webp 640w, /images/pastos_danilo_wife-1280w.webp 1280w, /images/pastos_danilo_wife-1600w.webp 1600w",
+    ),
     sizes: "(max-width: 900px) 100vw, 52vw",
     width: 1356,
     height: 2048,
@@ -92,9 +117,10 @@ export const IMAGES = {
     altKey: "pastorAlt",
   },
   entrance: {
-    src: "/images/nosotros_16-1280w.webp",
-    srcset:
+    src: withBase("/images/nosotros_16-1280w.webp"),
+    srcset: srcsetWithBase(
       "/images/nosotros_16-640w.webp 640w, /images/nosotros_16-1280w.webp 1280w, /images/nosotros_16-1600w.webp 1600w",
+    ),
     sizes: "100vw",
     width: 1484,
     height: 1113,
@@ -117,7 +143,7 @@ export const IMAGES = {
  * `width="1024" height="1024"`; el tamaño visual se ajusta por CSS.
  */
 export const LOGOS = {
-  color: "/logos/IBCE-COLOR.svg",
-  black: "/logos/IBCE-BLACK.svg",
-  white: "/logos/IBCE-WHITE.svg",
+  color: withBase("/logos/IBCE-COLOR.svg"),
+  black: withBase("/logos/IBCE-BLACK.svg"),
+  white: withBase("/logos/IBCE-WHITE.svg"),
 } as const;

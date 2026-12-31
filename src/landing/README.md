@@ -45,6 +45,10 @@ npm run preview
 - `public/images/`: fotos optimizadas en WebP (`640w`, `1280w`, `1600w`).
 - `public/logos/`: logos oficiales SVG.
 
+## Publicación
+
+- Guía de despliegue en GitHub Pages y configuración de dominio propio: [`docs/publicar-github-pages.md`](../../docs/publicar-github-pages.md).
+
 ## Tareas pendientes conocidas
 
 - **Fotos reales de obra social:** falta incorporar las fotografías aprobadas de entrega de alimentos y sillas de ruedas. El espacio está reservado en `src/components/ObraSocial.astro`. Para integrarlas:
