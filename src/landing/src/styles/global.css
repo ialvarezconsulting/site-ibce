@@ -40,6 +40,12 @@ body {
   background-color: var(--bg);
   color: var(--ink);
   line-height: 1.65;
+}
+
+/* El recorte horizontal se aplica solo a main y footer para no crear un
+   contenedor de scroll en body que rompa el header sticky en Android. */
+main,
+.site-footer {
   overflow-x: clip;
 }
 
