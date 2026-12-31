@@ -32,8 +32,8 @@ function initSite(): void {
   const titleEl = document.querySelector<HTMLTitleElement>(
     "title[data-es][data-en]",
   );
-  const metaDescription = document.querySelector<HTMLMetaElement>(
-    'meta[name="description"][data-es][data-en]',
+  const metaTags = document.querySelectorAll<HTMLMetaElement>(
+    "meta[data-es][data-en]",
   );
   const altImages = document.querySelectorAll<HTMLImageElement>(
     "img[data-alt-es][data-alt-en]",
@@ -62,15 +62,10 @@ function initSite(): void {
       if (typeof value === "string") document.title = value;
     }
 
-    if (metaDescription) {
-      const value =
-        lang === "en"
-          ? metaDescription.dataset.en
-          : metaDescription.dataset.es;
-      if (typeof value === "string") {
-        metaDescription.setAttribute("content", value);
-      }
-    }
+    metaTags.forEach((meta) => {
+      const value = lang === "en" ? meta.dataset.en : meta.dataset.es;
+      if (typeof value === "string") meta.setAttribute("content", value);
+    });
 
     altImages.forEach((img) => {
       const value = lang === "en" ? img.dataset.altEn : img.dataset.altEs;
