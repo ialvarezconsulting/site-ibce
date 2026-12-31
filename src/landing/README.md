@@ -52,6 +52,7 @@ npm run preview
 ## Publicación
 
 - Guía de despliegue en GitHub Pages y configuración de dominio propio: [`docs/publicar-github-pages.md`](../../docs/publicar-github-pages.md).
+- Alta y seguimiento en Google Search Console: [`docs/google-search-console.md`](../../docs/google-search-console.md).
 
 ## Tareas pendientes conocidas
 

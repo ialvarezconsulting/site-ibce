@@ -226,6 +226,8 @@ curl.exe -I https://iglesiacaminodeesperanza.cr
 curl.exe -I https://www.iglesiacaminodeesperanza.cr
 ```
 
+Tras el cambio de dominio, da de alta la propiedad de tipo **Dominio** en Google Search Console y envía el sitemap nuevo (ver [`google-search-console.md`](./google-search-console.md), sección 7).
+
 Comprueba además:
 
 1. `https://iglesiacaminodeesperanza.cr` carga con candado (certificado válido) y muestra el sitio actualizado.
