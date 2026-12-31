@@ -120,7 +120,7 @@ La iglesia trabaja en conjunto con organizaciones afines para ampliar su alcance
 
 ## 9. Ubicación y enlaces oficiales
 
-- **Google Maps:** [Iglesia Bíblica Camino de Esperanza](https://www.google.com/maps/place/Iglesia+B%C3%ADblica+Camino+de+Esperanza/@10.7016837,-85.2250672,17.71z/data=!4m15!1m8!3m7!1s0x8f755c4de366910b:0x58a546ed0512a72!2sProvincia+de+Guanacaste,+Guayabo!3b1!8m2!3d10.7043447!4d-85.2230744!16s%2Fm%2F04ydft5!3m5!1s0x8f755c4ecfbd6e27:0x1124288e4fe24a47!8m2!3d10.7021264!4d-85.2238343!16s%2Fg%2F11c1pdxk9j?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D) (`10.7021264, -85.2238343`)
+- **Google Maps:** [Iglesia Bíblica Camino de Esperanza](https://www.google.com/maps/place/Iglesia+B%C3%ADblica+Camino+de+Esperanza/@10.7016837,-85.2250672,17z/data=!4m6!3m5!1s0x8f755c4ecfbd6e27:0x1124288e4fe24a47!8m2!3d10.7021264!4d-85.2238343!16s%2Fg%2F11c1pdxk9j?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D) (`10.7021264, -85.2238343`)
 - **Facebook:** [IglesiaBiblicaCaminodeEsperanza](https://www.facebook.com/IglesiaBiblicaCaminodeEsperanza)
 - **Formulario de registro de visitas (Google Forms):** [Formulario de visitas](https://docs.google.com/forms/d/e/1FAIpQLScOfvXhiLUKsv11nsDPHeYaNmFvrRtczR_CFmcIkvU9SclyNw/viewform?usp=dialog)
 

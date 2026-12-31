@@ -28,7 +28,7 @@
 - **Horarios:** domingos 9:00 a.m. (culto principal + niños y adolescentes); miércoles 7:00 p.m. (oración, sin servicio infantil).
 - **Ubicación:** Guayabo de Bagaces, Guanacaste — 500 sur y 50 este del Ebais (`10.7021264, -85.2238343`).
 - **Google Maps:**
-  - Lugar: `https://www.google.com/maps/place/Iglesia+B%C3%ADblica+Camino+de+Esperanza/@10.7016837,-85.2250672,17.71z/`
+  - Lugar: `https://www.google.com/maps/place/Iglesia+B%C3%ADblica+Camino+de+Esperanza/@10.7016837,-85.2250672,17z/data=!4m6!3m5!1s0x8f755c4ecfbd6e27:0x1124288e4fe24a47!8m2!3d10.7021264!4d-85.2238343!16s%2Fg%2F11c1pdxk9j?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D`
   - Embed: `https://www.google.com/maps?q=10.7021264,-85.2238343&z=16&output=embed`
   - Ruta: `https://www.google.com/maps/dir/?api=1&destination=10.7021264,-85.2238343`
 - **Facebook:** `https://www.facebook.com/IglesiaBiblicaCaminodeEsperanza` (única red social oficial).
