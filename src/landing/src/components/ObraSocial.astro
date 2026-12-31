@@ -1,0 +1,196 @@
+---
+import { es, en } from "../data/content";
+---
+
+<section class="section" id="obra-social">
+  <div class="container">
+    <div class="section-header">
+      <p
+        class="section-kicker"
+        data-es={es.communityCare.kicker}
+        data-en={en.communityCare.kicker}>{es.communityCare.kicker}</p
+      >
+      <h2
+        class="section-title"
+        data-es={es.communityCare.title}
+        data-en={en.communityCare.title}>{es.communityCare.title}</h2
+      >
+    </div>
+
+    <p class="care-lead">
+      <span
+        data-es={es.communityCare.lead.beforeYears}
+        data-en={en.communityCare.lead.beforeYears}
+        >{es.communityCare.lead.beforeYears}</span
+      >{" "}
+      <strong
+        data-es={es.communityCare.lead.years}
+        data-en={en.communityCare.lead.years}
+        >{es.communityCare.lead.years}</strong
+      >{" "}
+      <span
+        data-es={es.communityCare.lead.betweenYearsAndFamilies}
+        data-en={en.communityCare.lead.betweenYearsAndFamilies}
+        >{es.communityCare.lead.betweenYearsAndFamilies}</span
+      >{" "}
+      <strong
+        data-es={es.communityCare.lead.families}
+        data-en={en.communityCare.lead.families}
+        >{es.communityCare.lead.families}</strong
+      >{" "}
+      <span
+        data-es={es.communityCare.lead.betweenFamiliesAndBags}
+        data-en={en.communityCare.lead.betweenFamiliesAndBags}
+        >{es.communityCare.lead.betweenFamiliesAndBags}</span
+      >{" "}
+      <strong
+        data-es={es.communityCare.lead.bags}
+        data-en={en.communityCare.lead.bags}
+        >{es.communityCare.lead.bags}</strong
+      >{" "}
+      <span
+        data-es={es.communityCare.lead.afterBags}
+        data-en={en.communityCare.lead.afterBags}
+        >{es.communityCare.lead.afterBags}</span
+      >
+    </p>
+
+    <ul class="index-list">
+      <li class="index-item">
+        <span
+          class="index-label"
+          data-es={es.communityCare.partners.doIt.name}
+          data-en={en.communityCare.partners.doIt.name}
+          >{es.communityCare.partners.doIt.name}</span
+        >
+        <div class="index-body">
+          <p
+            data-es={es.communityCare.partners.doIt.description}
+            data-en={en.communityCare.partners.doIt.description}
+          >
+            {es.communityCare.partners.doIt.description}
+          </p>
+        </div>
+      </li>
+      <li class="index-item">
+        <span
+          class="index-label"
+          data-es={es.communityCare.partners.misionActivacion.name}
+          data-en={en.communityCare.partners.misionActivacion.name}
+          >{es.communityCare.partners.misionActivacion.name}</span
+        >
+        <div class="index-body">
+          <p
+            data-es={es.communityCare.partners.misionActivacion.description}
+            data-en={en.communityCare.partners.misionActivacion.description}
+          >
+            {es.communityCare.partners.misionActivacion.description}
+          </p>
+        </div>
+      </li>
+      <li class="index-item">
+        <span
+          class="index-label"
+          data-es={es.communityCare.partners.arbolDeVida.name}
+          data-en={en.communityCare.partners.arbolDeVida.name}
+          >{es.communityCare.partners.arbolDeVida.name}</span
+        >
+        <div class="index-body">
+          <p
+            data-es={es.communityCare.partners.arbolDeVida.description}
+            data-en={en.communityCare.partners.arbolDeVida.description}
+          >
+            {es.communityCare.partners.arbolDeVida.description}
+          </p>
+        </div>
+      </li>
+    </ul>
+
+    {/* Fotos reales de obra social pendientes de originales aprobados (entrega de alimentos/sillas). Añadir variantes en public/images, claves de alt en es/en, entrada en IMAGES y aquí el par asimétrico. */}
+  </div>
+</section>
+
+<style>
+  /* Secciones */
+  .section {
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: clamp(2rem, 4.5vw, 3.25rem);
+    max-width: 68ch; /* opcional: evita que títulos largos se estiren demasiado */
+  }
+
+  .section-kicker {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--accent-ink);
+    margin: 0;
+  }
+
+  .section-title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+
+  /* Lista de ministerios y alianzas */
+  .index-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .index-item {
+    display: grid;
+    grid-template-columns: minmax(0, 140px) minmax(0, 1fr);
+    gap: 0.5rem 2rem;
+    padding-block: 1.15rem;
+    border-bottom: 1px solid var(--rule-soft);
+    align-items: baseline;
+  }
+
+  .index-label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--accent-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .index-body strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .index-body p {
+    margin: 0.2rem 0 0;
+    font-size: 0.9375rem;
+    color: var(--ink-muted);
+  }
+
+  .care-lead {
+    font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+    line-height: 1.7;
+    color: var(--ink);
+    max-width: 66ch;
+    margin: 0 0 2.25rem;
+  }
+
+  .care-lead strong {
+    font-weight: 500;
+  }
+
+  @media (max-width: 767px) {
+    .index-item {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+</style>

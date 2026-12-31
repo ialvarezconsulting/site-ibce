@@ -1,12 +1,27 @@
 ---
-// Página inicial — Fase 2 (contenido provisional hasta la Fase 4)
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { es } from "../data/content";
-import { SITE } from "../data/site";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Identidad from "../components/Identidad.astro";
+import Ministerios from "../components/Ministerios.astro";
+import ObraSocial from "../components/ObraSocial.astro";
+import Footer from "../components/Footer.astro";
+import { es, en } from "../data/content";
 ---
 
 <BaseLayout title={es.meta.title} description={es.meta.description}>
-  <main id="contenido" class="container">
-    <h1>{SITE.name}</h1>
+  <a
+    class="skip-link"
+    href="#inicio"
+    data-es={es.a11y.skipToContent}
+    data-en={en.a11y.skipToContent}
+  >{es.a11y.skipToContent}</a>
+  <Header />
+  <main id="inicio">
+    <Hero />
+    <Identidad />
+    <Ministerios />
+    <ObraSocial />
   </main>
+  <Footer />
 </BaseLayout>

@@ -1,0 +1,254 @@
+---
+import { es, en } from "../data/content";
+import { IMAGES } from "../data/assets";
+import { SITE } from "../data/site";
+---
+
+<section class="section" id="identidad">
+  <div class="container">
+    <div class="section-header">
+      <p
+        class="section-kicker"
+        data-es={es.identity.kicker}
+        data-en={en.identity.kicker}>{es.identity.kicker}</p
+      >
+      <h2
+        class="section-title"
+        data-es={es.identity.title}
+        data-en={en.identity.title}>{es.identity.title}</h2
+      >
+    </div>
+  </div>
+
+  <div class="editorial-rows">
+    <article class="editorial-row">
+      <div class="col-block">
+        <p
+          class="section-kicker"
+          data-es={es.identity.believe.kicker}
+          data-en={en.identity.believe.kicker}>{es.identity.believe.kicker}</p
+        >
+        <h3
+          data-es={es.identity.believe.heading}
+          data-en={en.identity.believe.heading}>{es.identity.believe.heading}</h3
+        >
+        <p
+          data-es={es.identity.believe.body}
+          data-en={en.identity.believe.body}>{es.identity.believe.body}</p
+        >
+        <p
+          class="values-line"
+          data-es={es.identity.believe.values}
+          data-en={en.identity.believe.values}>{es.identity.believe.values}</p
+        >
+      </div>
+
+      <figure class="editorial-media">
+        <img
+          src={IMAGES.worship.src}
+          srcset={IMAGES.worship.srcset}
+          sizes={IMAGES.worship.sizes}
+          width={IMAGES.worship.width}
+          height={IMAGES.worship.height}
+          loading={IMAGES.worship.loading}
+          decoding={IMAGES.worship.decoding}
+          alt={es.images.worshipAlt}
+          data-alt-es={es.images.worshipAlt}
+          data-alt-en={en.images.worshipAlt}
+        />
+      </figure>
+    </article>
+
+    <article class="editorial-row editorial-row--reverse">
+      <div class="col-block">
+        <p
+          class="section-kicker"
+          data-es={es.identity.history.kicker}
+          data-en={en.identity.history.kicker}>{es.identity.history.kicker}</p
+        >
+        <h3
+          data-es={es.identity.history.heading}
+          data-en={en.identity.history.heading}>{es.identity.history.heading}</h3
+        >
+        <p
+          data-es={es.identity.history.body}
+          data-en={en.identity.history.body}>{es.identity.history.body}</p
+        >
+        <p class="pastor-note">
+          <strong
+            data-es={es.identity.history.pastorLabel}
+            data-en={en.identity.history.pastorLabel}
+            >{es.identity.history.pastorLabel}</strong
+          >{" "}
+          {SITE.leadPastor},{" "}
+          <span
+            data-es={es.identity.history.pastorSuffix}
+            data-en={en.identity.history.pastorSuffix}
+            >{es.identity.history.pastorSuffix}</span
+          >
+        </p>
+      </div>
+
+      <figure class="editorial-media editorial-media--portrait-focus">
+        <img
+          src={IMAGES.pastor.src}
+          srcset={IMAGES.pastor.srcset}
+          sizes={IMAGES.pastor.sizes}
+          width={IMAGES.pastor.width}
+          height={IMAGES.pastor.height}
+          loading={IMAGES.pastor.loading}
+          decoding={IMAGES.pastor.decoding}
+          alt={es.images.pastorAlt}
+          data-alt-es={es.images.pastorAlt}
+          data-alt-en={en.images.pastorAlt}
+        />
+      </figure>
+    </article>
+  </div>
+</section>
+
+<style>
+  /* Secciones */
+  .section {
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: clamp(2rem, 4.5vw, 3.25rem);
+    max-width: 68ch; /* opcional: evita que títulos largos se estiren demasiado */
+  }
+
+  .section-kicker {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--accent-ink);
+    margin: 0;
+  }
+
+  .section-title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+
+  /* Identidad (filas alternadas con foto pegada a la orilla) */
+  .editorial-rows {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(3.5rem, 7vw, 5.5rem);
+  }
+
+  .editorial-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 52vw);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+
+  .editorial-row .col-block {
+    padding-inline-start: max(
+      var(--gutter),
+      calc((100vw - var(--container)) / 2 + var(--gutter))
+    );
+  }
+
+  .editorial-row--reverse {
+    grid-template-columns: minmax(0, 52vw) minmax(0, 1fr);
+  }
+
+  .editorial-row--reverse .editorial-media {
+    order: -1;
+  }
+
+  .editorial-row--reverse .col-block {
+    padding-inline-start: 0;
+    padding-inline-end: max(
+      var(--gutter),
+      calc((100vw - var(--container)) / 2 + var(--gutter))
+    );
+  }
+
+  .editorial-media {
+    margin: 0;
+    background-color: #edf2ee;
+  }
+
+  .editorial-media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .editorial-media--portrait-focus img {
+    object-position: center 15%;
+  }
+
+  .col-block {
+    padding-top: 0.25rem;
+  }
+
+  .col-block > :last-child {
+    margin-bottom: 0;
+  }
+
+  .col-block h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.65rem;
+    letter-spacing: -0.015em;
+    margin: 0.75rem 0 1rem;
+  }
+
+  .col-block p {
+    margin: 0 0 1.15rem;
+    color: var(--ink-muted);
+    max-width: 54ch;
+  }
+
+  .values-line {
+    margin: 1.5rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule-soft);
+    font-size: 0.875rem;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .pastor-note {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule-soft);
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+  }
+
+  .pastor-note strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  @media (max-width: 900px) {
+    .editorial-row,
+    .editorial-row--reverse {
+      grid-template-columns: 1fr;
+    }
+
+    .editorial-row--reverse .editorial-media {
+      order: 0;
+    }
+
+    .editorial-row .col-block,
+    .editorial-row--reverse .col-block {
+      padding-inline: var(--gutter);
+    }
+  }
+</style>

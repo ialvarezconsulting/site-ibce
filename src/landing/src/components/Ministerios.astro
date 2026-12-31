@@ -1,0 +1,205 @@
+---
+import { es, en } from "../data/content";
+import { IMAGES } from "../data/assets";
+---
+
+<section class="section" id="ministerios">
+  <div class="container">
+    <div class="section-header">
+      <p
+        class="section-kicker"
+        data-es={es.ministries.kicker}
+        data-en={en.ministries.kicker}>{es.ministries.kicker}</p
+      >
+      <h2
+        class="section-title"
+        data-es={es.ministries.title}
+        data-en={en.ministries.title}>{es.ministries.title}</h2
+      >
+    </div>
+
+    <ul class="index-list">
+      <li class="index-item">
+        <span
+          class="index-label"
+          data-es={es.ministries.items.generations.label}
+          data-en={en.ministries.items.generations.label}
+          >{es.ministries.items.generations.label}</span
+        >
+        <div class="index-body">
+          <strong
+            data-es={es.ministries.items.generations.title}
+            data-en={en.ministries.items.generations.title}
+            >{es.ministries.items.generations.title}</strong
+          >
+          <p
+            data-es={es.ministries.items.generations.description}
+            data-en={en.ministries.items.generations.description}
+          >
+            {es.ministries.items.generations.description}
+          </p>
+        </div>
+      </li>
+      <li class="index-item">
+        <span
+          class="index-label"
+          data-es={es.ministries.items.formation.label}
+          data-en={en.ministries.items.formation.label}
+          >{es.ministries.items.formation.label}</span
+        >
+        <div class="index-body">
+          <strong
+            data-es={es.ministries.items.formation.title}
+            data-en={en.ministries.items.formation.title}
+            >{es.ministries.items.formation.title}</strong
+          >
+          <p
+            data-es={es.ministries.items.formation.description}
+            data-en={en.ministries.items.formation.description}
+          >
+            {es.ministries.items.formation.description}
+          </p>
+        </div>
+      </li>
+      <li class="index-item">
+        <span
+          class="index-label"
+          data-es={es.ministries.items.service.label}
+          data-en={en.ministries.items.service.label}
+          >{es.ministries.items.service.label}</span
+        >
+        <div class="index-body">
+          <strong
+            data-es={es.ministries.items.service.title}
+            data-en={en.ministries.items.service.title}
+            >{es.ministries.items.service.title}</strong
+          >
+          <p
+            data-es={es.ministries.items.service.description}
+            data-en={en.ministries.items.service.description}
+          >
+            {es.ministries.items.service.description}
+          </p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <figure class="fullbleed-media">
+    <div class="fullbleed-photo">
+      <img
+        src={IMAGES.entrance.src}
+        srcset={IMAGES.entrance.srcset}
+        sizes="100vw"
+        width={IMAGES.entrance.width}
+        height={IMAGES.entrance.height}
+        loading="lazy"
+        decoding="async"
+        alt={es.images.entranceAlt}
+        data-alt-es={es.images.entranceAlt}
+        data-alt-en={en.images.entranceAlt}
+      />
+    </div>
+  </figure>
+</section>
+
+<style>
+  /* Secciones */
+  .section {
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: clamp(2rem, 4.5vw, 3.25rem);
+    max-width: 68ch; /* opcional: evita que títulos largos se estiren demasiado */
+  }
+
+  .section-kicker {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--accent-ink);
+    margin: 0;
+  }
+
+  .section-title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+
+  /* Lista de ministerios y alianzas */
+  .index-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .index-item {
+    display: grid;
+    grid-template-columns: minmax(0, 140px) minmax(0, 1fr);
+    gap: 0.5rem 2rem;
+    padding-block: 1.15rem;
+    border-bottom: 1px solid var(--rule-soft);
+    align-items: baseline;
+  }
+
+  .index-label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--accent-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .index-body strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .index-body p {
+    margin: 0.2rem 0 0;
+    font-size: 0.9375rem;
+    color: var(--ink-muted);
+  }
+
+  /* Fotografía de lado a lado (full-bleed) al final de Ministerios */
+  .fullbleed-media {
+    margin: clamp(3rem, 6vw, 4.5rem) 0 0;
+  }
+
+  .fullbleed-photo {
+    width: 100%;
+    overflow: hidden;
+    background-color: #edf2ee;
+  }
+
+  .fullbleed-photo img {
+    display: block;
+    width: 100%;
+    max-height: 70vh;
+    min-height: 300px;
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  @media (max-width: 900px) {
+    .fullbleed-photo img {
+      aspect-ratio: 4 / 3;
+      min-height: 240px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .index-item {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+</style>
