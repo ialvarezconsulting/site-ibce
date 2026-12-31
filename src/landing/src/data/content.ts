@@ -32,8 +32,9 @@ export function isLang(value: unknown): value is Lang {
  *
  * El título del hero se renderiza en dos elementos span (uno por línea)
  * separados por un salto de línea real del marcado. El lead de obra social se
- * renderiza en siete nodos en orden (span/negrita) usando los tramos de
- * `communityCare.lead`, con `years`, `families` y `bags` en negrita.
+ * renderiza en ocho nodos en orden (span/negrita/enlace) usando los tramos de
+ * `communityCare.lead`, con `years`, `families` y `bags` en negrita y `btk`
+ * como enlace externo.
  * `actions.welcomeCard` se reutiliza en hero y footer; `nav.*` se reutiliza
  * en la navegación de escritorio y en el drawer móvil.
  */
@@ -108,6 +109,7 @@ export interface Dictionary {
       betweenFamiliesAndBags: string;
       bags: string;
       afterBags: string;
+      btk: string;
     };
     partners: {
       doIt: { name: string; description: string };
@@ -234,7 +236,8 @@ export const es: Dictionary = {
       betweenFamiliesAndBags:
         "calificadas junto al Banco de Alimentos de Costa Rica, además de",
       bags: "10 bolsas mensuales",
-      afterBags: "adicionales con Beyond the Known (BTK).",
+      afterBags: "adicionales con",
+      btk: "Beyond the Known (BTK)",
     },
     partners: {
       doIt: {
@@ -374,7 +377,8 @@ export const en: Dictionary = {
       betweenFamiliesAndBags:
         "with Banco de Alimentos de Costa Rica, plus",
       bags: "10 additional monthly bags",
-      afterBags: "with Beyond the Known (BTK).",
+      afterBags: "with",
+      btk: "Beyond the Known (BTK)",
     },
     partners: {
       doIt: {

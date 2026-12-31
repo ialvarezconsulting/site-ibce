@@ -1,5 +1,6 @@
 ---
 import { es, en } from "../data/content";
+import { LINKS } from "../data/site";
 ---
 
 <section class="section" id="obra-social">
@@ -52,16 +53,28 @@ import { es, en } from "../data/content";
         data-es={es.communityCare.lead.afterBags}
         data-en={en.communityCare.lead.afterBags}
         >{es.communityCare.lead.afterBags}</span
-      >
+      >{" "}
+      <a
+        class="care-lead-link"
+        href={LINKS.beyondTheKnown}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-es={es.communityCare.lead.btk}
+        data-en={en.communityCare.lead.btk}
+        >{es.communityCare.lead.btk}</a
+      >.
     </p>
 
     <ul class="index-list" data-reveal="right">
       <li class="index-item">
-        <span
+        <a
           class="index-label"
+          href={LINKS.doIt}
+          target="_blank"
+          rel="noopener noreferrer"
           data-es={es.communityCare.partners.doIt.name}
           data-en={en.communityCare.partners.doIt.name}
-          >{es.communityCare.partners.doIt.name}</span
+          >{es.communityCare.partners.doIt.name}</a
         >
         <div class="index-body">
           <p
@@ -73,11 +86,14 @@ import { es, en } from "../data/content";
         </div>
       </li>
       <li class="index-item">
-        <span
+        <a
           class="index-label"
+          href={LINKS.misionActivacion}
+          target="_blank"
+          rel="noopener noreferrer"
           data-es={es.communityCare.partners.misionActivacion.name}
           data-en={en.communityCare.partners.misionActivacion.name}
-          >{es.communityCare.partners.misionActivacion.name}</span
+          >{es.communityCare.partners.misionActivacion.name}</a
         >
         <div class="index-body">
           <p
@@ -89,11 +105,14 @@ import { es, en } from "../data/content";
         </div>
       </li>
       <li class="index-item">
-        <span
+        <a
           class="index-label"
+          href={LINKS.arbolDeVida}
+          target="_blank"
+          rel="noopener noreferrer"
           data-es={es.communityCare.partners.arbolDeVida.name}
           data-en={en.communityCare.partners.arbolDeVida.name}
-          >{es.communityCare.partners.arbolDeVida.name}</span
+          >{es.communityCare.partners.arbolDeVida.name}</a
         >
         <div class="index-body">
           <p
@@ -201,6 +220,18 @@ import { es, en } from "../data/content";
     font-weight: 500;
     color: var(--accent-ink);
     font-variant-numeric: tabular-nums;
+    justify-self: start;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 4px;
+    transition:
+      color 160ms ease,
+      text-decoration-color 160ms ease;
+  }
+
+  .index-label:hover,
+  .index-label:focus-visible {
+    color: var(--ink);
+    text-decoration-color: var(--accent);
   }
 
   .index-body strong {
@@ -224,6 +255,20 @@ import { es, en } from "../data/content";
 
   .care-lead strong {
     font-weight: 500;
+  }
+
+  .care-lead-link {
+    color: var(--accent-ink);
+    text-decoration-color: var(--rule);
+    transition:
+      color 160ms ease,
+      text-decoration-color 160ms ease;
+  }
+
+  .care-lead-link:hover,
+  .care-lead-link:focus-visible {
+    color: var(--ink);
+    text-decoration-color: var(--accent);
   }
 
   /* Entrada al hacer scroll: solo con JS activo y movimiento permitido */

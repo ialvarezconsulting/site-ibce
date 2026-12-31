@@ -13,6 +13,10 @@ const EXPECTED_LINKS = {
   facebook: "https://www.facebook.com/IglesiaBiblicaCaminodeEsperanza",
   welcomeForm:
     "https://docs.google.com/forms/d/e/1FAIpQLScOfvXhiLUKsv11nsDPHeYaNmFvrRtczR_CFmcIkvU9SclyNw/viewform",
+  doIt: "https://doitcenterfoundation.com/",
+  misionActivacion: "https://missionactivation.org/",
+  arbolDeVida: "https://arboldevida.camp/",
+  beyondTheKnown: "https://www.beyondtheknown.org/",
 };
 
 const HTML_PATTERN = /<[a-z/][^>]*>/i;
