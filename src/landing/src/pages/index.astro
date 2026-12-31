@@ -9,7 +9,12 @@ import Footer from "../components/Footer.astro";
 import { es, en } from "../data/content";
 ---
 
-<BaseLayout title={es.meta.title} description={es.meta.description}>
+<BaseLayout
+  title={es.meta.title}
+  titleEn={en.meta.title}
+  description={es.meta.description}
+  descriptionEn={en.meta.description}
+>
   <a
     class="skip-link"
     href="#inicio"
@@ -17,7 +22,7 @@ import { es, en } from "../data/content";
     data-en={en.a11y.skipToContent}
   >{es.a11y.skipToContent}</a>
   <Header />
-  <main id="inicio">
+  <main id="inicio" tabindex="-1">
     <Hero />
     <Identidad />
     <Ministerios />

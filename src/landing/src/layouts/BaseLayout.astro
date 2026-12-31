@@ -1,14 +1,19 @@
 ---
 import "../styles/global.css";
+import { es, en } from "../data/content";
 
 interface Props {
   title?: string;
+  titleEn?: string;
   description?: string;
+  descriptionEn?: string;
 }
 
 const {
-  title = "Iglesia Bíblica Camino de Esperanza, Guayabo de Bagaces",
-  description = "Iglesia Bíblica Camino de Esperanza en Guayabo de Bagaces, Guanacaste. Reuniones los domingos a las 9:00 a.m. y oración los miércoles a las 7:00 p.m.",
+  title = es.meta.title,
+  titleEn = en.meta.title,
+  description = es.meta.description,
+  descriptionEn = en.meta.description,
 } = Astro.props;
 ---
 
@@ -17,8 +22,13 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title data-es={title} data-en={titleEn}>{title}</title>
+    <meta
+      name="description"
+      content={description}
+      data-es={description}
+      data-en={descriptionEn}
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -28,5 +38,8 @@ const {
   </head>
   <body>
     <slot />
+    <script>
+      import "../scripts/main";
+    </script>
   </body>
 </html>

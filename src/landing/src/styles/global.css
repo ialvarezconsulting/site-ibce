@@ -61,6 +61,10 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
+main:focus {
+  outline: none;
+}
+
 .container {
   width: 100%;
   max-width: var(--container);
