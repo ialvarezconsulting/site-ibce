@@ -61,7 +61,7 @@ npm run preview
   2. Copiar las variantes WebP a `public/images/`.
   3. Añadir las claves de `alt` en `es` y `en` dentro de `src/data/content.ts`.
   4. Registrar las imágenes en `src/data/assets.ts` e insertar el par asimétrico en `ObraSocial.astro` (proporciones `4/5` y `16/10`).
-- **Dominio de producción:** `canonical`, `og:url`, `og:image`, JSON-LD, sitemap y `robots.txt` ya se generan desde `site` + `base` de `astro.config.mjs`. Al definir el dominio basta cambiar `site` y quitar `base` (ver `docs/publicar-github-pages.md`). Pendiente opcional: ruta `/en/` con `hreflang` para indexación bilingüe real; hoy el idioma se cambia en cliente.
+- **Dominio de producción:** `https://caminodeesperanzaguayabo.org` configurado en `astro.config.mjs` (`site` sin `base`) y `public/CNAME` versionado; `canonical`, `og:url`, `og:image`, JSON-LD, sitemap y `robots.txt` se generan desde ahí. Pendiente opcional: ruta `/en/` con `hreflang` para indexación bilingüe real; hoy el idioma se cambia en cliente.
 - **Mapa embebido:** la URL oficial de embed está centralizada en `LINKS.mapsEmbed` y validada por `check:content`, pero la maqueta actual no muestra un iframe; se puede agregar en una fase futura si se desea.
 
 ## Canales oficiales

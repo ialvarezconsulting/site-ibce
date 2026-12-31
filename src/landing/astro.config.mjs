@@ -4,7 +4,6 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://ialvarezconsulting.github.io',
-  base: '/site-ibce/',
+  site: 'https://caminodeesperanzaguayabo.org',
   integrations: [sitemap()],
 });

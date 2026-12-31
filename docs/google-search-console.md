@@ -11,7 +11,7 @@ Guía paso a paso para registrar y monitorizar `https://ialvarezconsulting.githu
 1. **Cuenta de Google:** usa una cuenta institucional o compartida de la iglesia (no una personal de un voluntario) o, si usas una personal, añade después otro propietario como respaldo (paso 6). El acceso a GSC queda ligado a esa cuenta.
 2. **Elige el tipo de propiedad:**
    - **Ahora (sin dominio):** *Prefijo de la URL* con `https://ialvarezconsulting.github.io/site-ibce/` (con barra final). Solo cubre esa ruta.
-   - **Cuando tengas dominio:** propiedad de tipo *Dominio* con `tudominio.cr` (cubre `http`, `https`, apex y `www`). Ver sección 7.
+   - **Dominio ya configurado (recomendado):** propiedad de tipo *Dominio* con `caminodeesperanzaguayabo.org` (cubre `http`, `https`, apex y `www`). Ver sección 7.
 
 ---
 
@@ -137,14 +137,14 @@ No configures segmentación internacional ni parámetros de URL: el sitio es una
 
 ## 7. Cuando agregues el dominio propio
 
-1. En GSC: **Añadir propiedad → Dominio** → escribe `tudominio.cr` (sin `https://` ni `www`).
+1. En GSC: **Añadir propiedad → Dominio** → escribe `caminodeesperanzaguayabo.org` (sin `https://` ni `www`).
 2. GSC te dará un registro **TXT** (`google-site-verification=...`). Créalo en el DNS del registrador en el nombre `@`:
    - Espera la propagación y pulsa **Verificar**. Esta verificación cubre todo el dominio y subdominios, y no se pierde si cambias de hosting.
 3. Comprueba en **Ajustes de rastreo → Dirección preferente** que lo que corresponde (normalmente el dominio ya queda como canónico por el `canonical` y la redirección de GitHub Pages).
-4. Envía el sitemap del dominio nuevo: `https://tudominio.cr/sitemap-index.xml` (en la propiedad de dominio, el campo ya lleva `https://tudominio.cr/`).
+4. Envía el sitemap del dominio: `https://caminodeesperanzaguayabo.org/sitemap-index.xml` (en la propiedad de dominio, el campo ya lleva `https://caminodeesperanzaguayabo.org/`).
 5. Solicita indexación de la URL nueva.
 6. Opcional: en la propiedad antigua de `github.io`, usa **Configuración → Cambio de dirección** hacia la propiedad del dominio solo cuando el dominio nuevo esté verificado e indexado y haya redirección 301 activa. Mantén la propiedad antigua unos meses para comprobar que las redirecciones funcionan.
-7. Recuerda que en `astro.config.mjs` debes cambiar `site` a `https://tudominio.cr` y quitar `base: '/site-ibce/'` para que canonical, OG, sitemap y `robots.txt` apunten al dominio nuevo.
+7. En `astro.config.mjs`, `site` ya es `https://caminodeesperanzaguayabo.org` y `base` está eliminado, por lo que canonical, OG, JSON-LD, sitemap y `robots.txt` apuntan al dominio nuevo.
 
 ---
 

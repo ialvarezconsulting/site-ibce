@@ -113,7 +113,7 @@ Cada push a `master` vuelve a desplegar automáticamente. También puedes relanz
 
 El sitio quedará en `https://ialvarezconsulting.github.io/site-ibce/`. Además de lo anterior:
 
-> **Estado actual del repo:** este ajuste ya está aplicado (`astro.config.mjs` con `base: '/site-ibce/'`, rutas con base en `assets.ts` y favicon con `BASE_URL` en `BaseLayout.astro`). Al añadir un dominio propio (sección 2), quita `base` y el sitio volverá a la raíz automáticamente.
+> **Estado actual del repo:** el dominio propio `caminodeesperanzaguayabo.org` ya está configurado (sección 2), por lo que `astro.config.mjs` usa `site: 'https://caminodeesperanzaguayabo.org'` **sin** `base`, `public/CNAME` está versionado y las rutas de imágenes/logos/favicon se sirven desde la raíz. El helper `withBase` de `assets.ts` se mantiene y con base `/` genera las rutas normales. Esta sección queda solo como referencia si algún día se publica sin dominio.
 
 Pasos de referencia:
 
@@ -158,11 +158,11 @@ Pasos de referencia:
 
 ## 2. Agregar un dominio personalizado
 
-Ejemplo con `iglesiacaminodeesperanza.cr` (sustituye por el dominio real en todos los pasos).
+Dominio real del sitio: `caminodeesperanzaguayabo.org` (apex canónico; `www` redirige a él).
 
 ### 2.1 Definir el dominio principal
 
-Elige si la URL canónica será con `www` o sin `www` (apex). GitHub redirige automáticamente la otra variante hacia la que configures como **Custom domain**. La opción más habitual es usar el apex (`iglesiacaminodeesperanza.cr`) y que `www` redirija a él.
+Elige si la URL canónica será con `www` o sin `www` (apex). GitHub redirige automáticamente la otra variante hacia la que configures como **Custom domain**. La opción más habitual es usar el apex (`caminodeesperanzaguayabo.org`) y que `www` redirija a él.
 
 ### 2.2 Configurar DNS en el registrador
 
@@ -186,14 +186,14 @@ En el panel DNS del registrador del dominio:
 
 ### 2.3 Configurar el dominio en GitHub
 
-1. Repo → **Settings → Pages → Custom domain**, escribe `iglesiacaminodeesperanza.cr` y pulsa **Save**.
+1. Repo → **Settings → Pages → Custom domain**, escribe `caminodeesperanzaguayabo.org` y pulsa **Save**.
 2. Espera a que GitHub verifique el DNS (puede tardar minutos; hasta 24 h en propagarse).
 3. Cuando aparezca la verificación correcta, marca **Enforce HTTPS** (el certificado lo emite GitHub tras validar el DNS; puede tardar unos minutos u horas).
 
 Para que el dominio sobreviva a cada build con Actions, crea además el archivo `src/landing/public/CNAME` con una sola línea (sin `https://`, sin barra final):
 
 ```text
-iglesiacaminodeesperanza.cr
+caminodeesperanzaguayabo.org
 ```
 
 Astro copia todo `public/` a `dist/`, así que el `CNAME` viaja en el artefacto. Si únicamente lo configuras en Settings, también funciona, pero tener el archivo versionado evita perderlo.
@@ -204,7 +204,7 @@ En `src/landing/astro.config.mjs`:
 
 ```js
 export default defineConfig({
-  site: "https://iglesiacaminodeesperanza.cr",
+  site: "https://caminodeesperanzaguayabo.org",
 });
 ```
 
@@ -218,20 +218,20 @@ Haz commit y push (incluyendo `public/CNAME` y `astro.config.mjs`) para que Acti
 
 ```powershell
 # DNS: debe resolver a las IP de GitHub Pages
-Resolve-DnsName iglesiacaminodeesperanza.cr -Type A
-Resolve-DnsName www.iglesiacaminodeesperanza.cr -Type CNAME
+Resolve-DnsName caminodeesperanzaguayabo.org -Type A
+Resolve-DnsName www.caminodeesperanzaguayabo.org -Type CNAME
 
 # Respuesta HTTPS y redirección de www al apex
-curl.exe -I https://iglesiacaminodeesperanza.cr
-curl.exe -I https://www.iglesiacaminodeesperanza.cr
+curl.exe -I https://caminodeesperanzaguayabo.org
+curl.exe -I https://www.caminodeesperanzaguayabo.org
 ```
 
 Tras el cambio de dominio, da de alta la propiedad de tipo **Dominio** en Google Search Console y envía el sitemap nuevo (ver [`google-search-console.md`](./google-search-console.md), sección 7).
 
 Comprueba además:
 
-1. `https://iglesiacaminodeesperanza.cr` carga con candado (certificado válido) y muestra el sitio actualizado.
-2. La variante `www` (o el apex, según lo configurado) redirige a la canónica.
+1. `https://caminodeesperanzaguayabo.org` carga con candado (certificado válido) y muestra el sitio actualizado.
+2. La variante `www` redirige al apex canónico (`https://caminodeesperanzaguayabo.org/`).
 3. Imágenes, logos, favicon, cambio ES/EN y enlaces externos siguen funcionando.
 4. En DevTools → Network no hay recursos mixtos (`http://`) ni 404.
 5. En **Settings → Pages** aparece el dominio con el check verde y **Enforce HTTPS** activo.
