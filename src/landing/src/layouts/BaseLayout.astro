@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import { es, en } from "../data/content";
+import { SITE, LINKS } from "../data/site";
 
 interface Props {
   title?: string;
@@ -15,6 +16,54 @@ const {
   description = es.meta.description,
   descriptionEn = en.meta.description,
 } = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+
+function assetURL(path: string): string {
+  if (!Astro.site) {
+    throw new Error("Falta `site` en astro.config.mjs.");
+  }
+  return new URL(`${base}${path}`, Astro.site).href;
+}
+
+const canonicalURL = assetURL("");
+const ogImageURL = assetURL("images/og-cover.jpg");
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Church",
+  name: SITE.name,
+  alternateName: SITE.shortName,
+  url: canonicalURL,
+  logo: assetURL("logos/IBCE-COLOR.svg"),
+  image: ogImageURL,
+  description: es.meta.description,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: SITE.address.locality,
+    addressRegion: SITE.address.region,
+    addressCountry: SITE.address.countryCode,
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: SITE.geo.lat,
+    longitude: SITE.geo.lng,
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: "https://schema.org/Sunday",
+      opens: "09:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: "https://schema.org/Wednesday",
+      opens: "19:00",
+    },
+  ],
+  sameAs: [LINKS.facebook],
+  hasMap: LINKS.mapsPlace,
+};
 ---
 
 <!doctype html>
@@ -22,6 +71,7 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f9fcfa" />
     <title data-es={title} data-en={titleEn}>{title}</title>
     <meta
       name="description"
@@ -29,12 +79,26 @@ const {
       data-es={description}
       data-en={descriptionEn}
     />
+    <link rel="canonical" href={canonicalURL} />
     <link
       rel="icon"
-      href={`${import.meta.env.BASE_URL}logos/IBCE-BLACK.svg`}
+      href={`${base}logos/IBCE-BLACK.svg`}
       type="image/svg+xml"
     />
+    <link
+      rel="icon"
+      href={`${base}images/favicon-32x32.png`}
+      type="image/png"
+      sizes="32x32"
+    />
+    <link
+      rel="apple-touch-icon"
+      href={`${base}images/apple-touch-icon.png`}
+      sizes="180x180"
+    />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:url" content={canonicalURL} />
     <meta
       property="og:title"
       content={title}
@@ -53,6 +117,43 @@ const {
       data-es="es_CR"
       data-en="en_US"
     />
+    <meta
+      property="og:locale:alternate"
+      content="en_US"
+      data-es="en_US"
+      data-en="es_CR"
+    />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content={title}
+      data-es={title}
+      data-en={titleEn}
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content={title}
+      data-es={title}
+      data-en={titleEn}
+    />
+    <meta
+      name="twitter:description"
+      content={description}
+      data-es={description}
+      data-en={descriptionEn}
+    />
+    <meta name="twitter:image" content={ogImageURL} />
+    <meta
+      name="twitter:image:alt"
+      content={title}
+      data-es={title}
+      data-en={titleEn}
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

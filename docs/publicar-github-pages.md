@@ -210,7 +210,7 @@ export default defineConfig({
 
 - **No** definas `base` (o elimínalo si lo habías puesto en la sección 1.5): con dominio propio el sitio se sirve en `/` y las rutas `/images/...` y `/logos/...` ya funcionan sin cambios.
 - Si antes aplicaste el helper de la sección 1.5, puedes dejarlo: con `base` por defecto (`/`) genera las mismas rutas de siempre.
-- Opcional (SEO, fuera del alcance actual según Fase 6): cuando el dominio esté estable, se pueden añadir `canonical`, `og:url`, `og:image` y `hreflang` en `BaseLayout.astro` usando `Astro.site`.
+- `canonical`, `og:url`, `og:image`, JSON-LD (`Church`), `sitemap-index.xml` y `robots.txt` ya se generan a partir de `site` + `base`; al cambiar `site` y quitar `base` quedan apuntando al dominio nuevo sin tocar más código. Solo queda pendiente (opcional) una ruta `/en/` con `hreflang` si se quiere indexación bilingüe real.
 
 Haz commit y push (incluyendo `public/CNAME` y `astro.config.mjs`) para que Actions reconstruya y despliegue.
 
