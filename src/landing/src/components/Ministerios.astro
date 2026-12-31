@@ -19,7 +19,7 @@ import { IMAGES } from "../data/assets";
     </div>
 
     <ul class="index-list">
-      <li class="index-item">
+      <li class="index-item" data-reveal-item>
         <span
           class="index-label"
           data-es={es.ministries.items.generations.label}
@@ -40,7 +40,7 @@ import { IMAGES } from "../data/assets";
           </p>
         </div>
       </li>
-      <li class="index-item">
+      <li class="index-item" data-reveal-item>
         <span
           class="index-label"
           data-es={es.ministries.items.formation.label}
@@ -61,7 +61,7 @@ import { IMAGES } from "../data/assets";
           </p>
         </div>
       </li>
-      <li class="index-item">
+      <li class="index-item" data-reveal-item>
         <span
           class="index-label"
           data-es={es.ministries.items.service.label}
@@ -85,7 +85,7 @@ import { IMAGES } from "../data/assets";
     </ul>
   </div>
 
-  <figure class="fullbleed-media">
+  <figure class="fullbleed-media" data-reveal-media>
     <div class="fullbleed-photo">
       <img
         src={IMAGES.entrance.src}
@@ -102,6 +102,58 @@ import { IMAGES } from "../data/assets";
     </div>
   </figure>
 </section>
+
+<script>
+  function initMinistriesReveal(): void {
+    const root = document.querySelector<HTMLElement>(".index-list");
+    if (!root) return;
+
+    const section = root.closest<HTMLElement>("section");
+    if (!section) return;
+
+    const items = root.querySelectorAll<HTMLElement>("[data-reveal-item]");
+    const media = section.querySelector<HTMLElement>("[data-reveal-media]");
+    const targets = [
+      ...Array.from(items),
+      ...(media ? [media] : []),
+    ];
+
+    if (targets.length === 0) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!("IntersectionObserver" in window)) return;
+
+    items.forEach((item, index) => {
+      item.style.setProperty("--reveal-index", String(index));
+    });
+
+    section.dataset.revealReady = "";
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-revealed");
+          observer.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.15,
+        rootMargin: "0px 0px -8% 0px",
+      },
+    );
+
+    targets.forEach((target) => observer.observe(target));
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initMinistriesReveal, {
+      once: true,
+    });
+  } else {
+    initMinistriesReveal();
+  }
+</script>
 
 <style>
   /* Secciones */
@@ -166,6 +218,32 @@ import { IMAGES } from "../data/assets";
     margin: 0.2rem 0 0;
     font-size: 0.9375rem;
     color: var(--ink-muted);
+  }
+
+  /* Entrada al hacer scroll: solo con JS activo y movimiento permitido */
+  @media (prefers-reduced-motion: no-preference) {
+    .section[data-reveal-ready] [data-reveal-item],
+    .section[data-reveal-ready] [data-reveal-media] {
+      opacity: 0;
+      transform: translateY(0.75rem);
+      transition:
+        opacity 0.5s ease-out,
+        transform 0.55s ease-out;
+    }
+
+    .section[data-reveal-ready] [data-reveal-item] {
+      transition-delay: calc(var(--reveal-index, 0) * 90ms);
+    }
+
+    .section[data-reveal-ready] [data-reveal-media] {
+      transition-duration: 0.7s, 0.75s;
+    }
+
+    .section[data-reveal-ready] [data-reveal-item].is-revealed,
+    .section[data-reveal-ready] [data-reveal-media].is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   /* Fotografía de lado a lado (full-bleed) al final de Ministerios */
