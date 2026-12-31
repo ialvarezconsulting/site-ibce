@@ -1,0 +1,98 @@
+/* Tokens y reglas base — extraídos de context/mock-up/landing/index.html (Propuesta 05) */
+
+:root {
+  --bg: #f9fcfa;
+  --ink: #06100a;
+  --ink-muted: #4a5850; /* Contraste 7.25:1 sobre --bg */
+  --primary: #56bb7c; /* Uso moderado, siempre con texto --ink (8.10:1) */
+  --accent: #c69673; /* Líneas divisoras 1px y detalles sutiles */
+  --accent-ink: #8c6142; /* Variante legible en texto sobre --bg (5.21:1) */
+  --rule: rgba(198, 150, 115, 0.55);
+  --rule-soft: rgba(6, 16, 10, 0.12);
+  --footer-muted: #a8bbb0; /* Contraste 9.57:1 sobre --ink */
+
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans:
+    "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --container: 1120px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--primary);
+  color: var(--ink);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
