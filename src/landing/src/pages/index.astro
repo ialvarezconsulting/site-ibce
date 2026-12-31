@@ -1,10 +1,12 @@
 ---
-// Página inicial — Fase 1 (contenido provisional hasta la Fase 4)
+// Página inicial — Fase 2 (contenido provisional hasta la Fase 4)
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { es } from "../data/content";
+import { SITE } from "../data/site";
 ---
 
-<BaseLayout>
+<BaseLayout title={es.meta.title} description={es.meta.description}>
   <main id="contenido" class="container">
-    <h1>Iglesia Bíblica Camino de Esperanza</h1>
+    <h1>{SITE.name}</h1>
   </main>
 </BaseLayout>
